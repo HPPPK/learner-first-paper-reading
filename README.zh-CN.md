@@ -169,7 +169,8 @@ git clone https://github.com/HPPPK/learner-first-paper-reading.git \
   文件、SVG 可访问性、CI 和 badges。
 - **15 个行为场景**定义了工作簿、聊天引导、单点解释、证据审查和复现的
   预期。旧版指令下有八个场景（1–7 和 11）的新上下文抽样记录。
-  新版工作簿流程的新上下文验证待完成。
+  一次 [FreTS 工作簿评估](tests/evaluation-results.md#2026-12-03-frets-workbook-evaluation)
+  记录了新上下文首次建簿、保存笔记、最终审查和 Markdown 回退。
 
 这些检查不能证明模型在所有情况下都会遵守流程，也没有建立跨客户端的
 **automatic discovery**，更没有证明真实的 **learning outcomes**。项目不声称

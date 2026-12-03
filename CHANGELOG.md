@@ -26,8 +26,9 @@ Changes prepared for v0.2.0. Release pending.
 - A FreTS workbook example, a revised workflow diagram, and behavioral
   specifications for workbook creation, detours, and the review trigger.
 - A historical evaluation record for the FreTS prerequisite bridge under the
-  earlier chat-first instructions. Fresh-context verification of the new
-  workbook workflow is pending.
+  earlier chat-first instructions. One [FreTS workbook evaluation](tests/evaluation-results.md#2026-12-03-frets-workbook-evaluation)
+  records a checkpoint detour, edit preservation through review, and Markdown
+  fallback with divergent-copy detection in an isolated copy.
 
 ## [0.1.3] - 2026-11-28
 

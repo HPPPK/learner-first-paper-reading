@@ -184,8 +184,9 @@ evidence can support.
   governance files, accessible SVGs, CI, and badges.
 - **15 behavior scenarios** specify workbook, interactive reading, direct
   explanation, evidence, and reproduction behavior. Historical fresh-context
-  samples cover eight cases (1–7 and 11) under earlier instructions. Fresh-context
-  verification of the new workbook workflow is pending.
+  samples cover eight cases (1–7 and 11) under earlier instructions. One
+  [FreTS workbook evaluation](tests/evaluation-results.md#2026-12-03-frets-workbook-evaluation)
+  records the fresh opening, saved edits, review, and Markdown fallback.
 
 These checks do not establish universal agent behavior, automatic discovery
 across clients, or improved learning outcomes. No completed controlled learning
