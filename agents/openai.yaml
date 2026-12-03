@@ -1,4 +1,4 @@
 interface:
   display_name: "Learner-First Paper Reading"
-  short_description: "Learn research papers through reading and teach-back"
-  default_prompt: "Use $learner-first-paper-reading to help me understand this paper. Assume I am new to the topic and explain our route before starting. After I agree, teach only the prerequisites needed for the first passage before assigning it."
+  short_description: "Learn a paper with a lesson and reading workbook"
+  default_prompt: "Use $learner-first-paper-reading to help me learn this paper as a beginner. Create my workbook now with a prerequisite lesson, exact reading checkpoints, and room for my notes. Leave the final review for when I finish reading or ask for it."

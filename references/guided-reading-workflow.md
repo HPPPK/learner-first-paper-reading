@@ -1,6 +1,8 @@
 # Guided Reading Workflow
 
-Use this workflow for a learner who asks to learn a paper. The unit of progress
+Use this workflow when a learner explicitly requests interactive guided learning
+in chat. For a general request to learn a paper, use the
+[artifact-guided workflow](artifact-guided-workflow.md). The unit of progress
 is a demonstrated piece of understanding tied to original text, rather than the
 amount of explanation the AI produces. Adapt the route to the learner's goal;
 the example at the end is illustrative, not a prescribed paper or section order.

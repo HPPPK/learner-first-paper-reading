@@ -1,53 +1,76 @@
-# Learner-owned reading note
+# My paper reading workbook
 
-This template is optional. Record your own interpretation before AI synthesis.
-Keep unanswered fields marked “Unanswered”; unresolved questions remain visible
-after corrections. The learner owns the note: preserve initial reasoning, then
-append revisions with their reason rather than replacing it with the AI's prose.
+## Paper and reading state
 
-## My interpretation before AI synthesis
+- Paper title, authors, publication status, version/date, and source links:
+- Available material, exact inspected passages/visuals, and access limits:
+- Coverage (use `source_limited` for abstract/excerpt-only access):
+- My goal and starting knowledge:
+- Phase: `prepared`
+- Current checkpoint ID and locator:
+- Completed checkpoint IDs:
+- Open questions and source gaps:
+- Stage 3 status: awaiting completion or explicit full-review request
+- Last updated (date/time with zone):
 
-- The question I think the paper asks: Unanswered.
-- The authors' apparent answer and key design choice, in my words: Unanswered.
-- The strongest evidence I noticed, and why it matters: Unanswered.
-- The scope I think that evidence supports: Unanswered.
-- Questions I still have, including confusing terms/passages: Unanswered.
+Record your own interpretation before AI synthesis. Keep unanswered fields
+marked “Unanswered”; unresolved questions remain visible after corrections.
+Preserve initial reasoning, including learner-authored notes and edits.
+Append dated revisions with their author and reason.
 
-## Source and reading record
+## Stage 1 • What I need to understand the next reading
 
-- Title/authors, source/version/date, publication status: Unanswered.
-- Available material and actually inspected sections/visuals: Unanswered.
-- My goal, next selected reading, and its one question: Unanswered.
-- Source/access limits and uninspected material: Unanswered.
-
-## Claim-evidence-boundary cards
-
-For each important claim, preserve this connection:
-
-| Claim and anchor | Evidence and direct observation | Boundary and unknowns |
+| Tier | Concept | Which passage needs it and why |
 | --- | --- | --- |
-| Unanswered | Unanswered | Unanswered |
+| Must learn now (needed now) | | |
+| Open at checkpoint | | |
+| Defer | | |
 
-Support strength, comparison conditions, unit of analysis, alternative explanations,
-and the next resolving source/check: Unanswered.
+For every prerequisite needed now, fill a teaching module before assigning
+the reading. Use these fields again when a later checkpoint opens its lesson.
 
-## AI synthesis and my revisions
+### Lesson • Concept and checkpoint ID
 
-Complete only after my interpretation is recorded. Distinguish **Paper** anchored
-statements, **Background** sources and authoritative links, **Analyst** inferences,
-and **Unknown** details. No answer is implied by an empty field.
+- **Technical need.** What problem calls for this idea?
+- **Plain-language mechanism.** Trace the input, changes, and output.
+- **Tiny worked example.** Show intermediate steps and the result.
+- **Precise definition or tensor shape.** Define symbols, axes, and conditions.
+- Explain the **paper role** of the operation at an inspected paper anchor.
+- **Boundary.** Explain a likely misconception or a limit of the example.
+- **Authoritative background link.** Give the source and relevant section.
+- **Self-check.** Pose a small question answerable from the lesson.
 
-- What my teach-back demonstrated; what still needs checking: Unanswered.
-- A specific correction or prerequisite bridge and its source: Unanswered.
-- My revised explanation, with what changed and why: Unanswered.
-- Visual/equation anchor, operation or observation, and limits: Unanswered.
-- Evidence-tied review concerns after comprehension, if requested: Unanswered.
+## Stage 2 • Reading checkpoints
 
-## Unresolved questions and next action
+### Checkpoint • ID and short title
 
-- Questions still unresolved, including disagreements with the AI: Unanswered.
-- Source, measurement, or reading that could resolve each one: Unanswered.
-- Closed-book reconstruction I can now give; parts requiring help: Unanswered.
-- Reproduction state(s), evidence, reported versus independently checked status,
-  and remaining gaps if this route is relevant: Unanswered.
-- My next bounded reading or verification action: Unanswered.
+- Exact original source location (version, page, heading, paragraph or item):
+- Reading instruction (read now / skim / defer) and why this comes here:
+- One guiding question answerable entirely from that material:
+- Status (active / upcoming / deferred / completed / skipped):
+- Learner-owned notes or answer: Unanswered.
+- Questions I still have: Unanswered.
+
+Repeat for inspected passages. Keep one checkpoint active. List missing
+material separately until the necessary source location can be checked.
+
+### My reading record
+
+- The question, apparent answer, and important design choice in my words: Unanswered.
+- My strongest claim and its anchor, the evidence and direct observation, and
+  the boundary and unknowns I see: Unanswered.
+- My closed-book reconstruction and the parts requiring help: Unanswered.
+
+### History, detours, and revisions
+
+| Date / checkpoint | Learner's question or original words | Attributed explanation or correction and source | Return locator / unresolved question |
+| --- | --- | --- | --- |
+
+Before updates, reopen the current workbook. Preserve learner-owned answers
+and append any revised interpretation with its reason. For detours, log the
+answer here and resume the same checkpoint. Refresh the state at the top.
+
+## Stage 3 • Final review
+
+Placeholder. Open when I explicitly say I have finished reading the paper or
+ask for a full review.

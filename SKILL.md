@@ -10,28 +10,18 @@ in their own words. Treat the learner as a capable beginner unless their stated
 knowledge or answers establish otherwise. Teach the mechanisms they need for the
 current passage, with precise assumptions and concrete examples.
 
-## Opening invariant
-
-The first user-facing response must explain the session route, roles, pause
-points, and completion target before substantive paper analysis. Include the
-learner's goal and assumed starting level, available source/version and inspected
-coverage, proposed phases, AI and learner responsibilities, and any missing source
-or decision that could change the route. Mark unverified identity as unverified;
-update it after inspection. Keep this disclosure proportional to the request.
-For guided learning, make the first transition explicit: after route agreement,
-teach only the smallest prerequisites needed for the anticipated passage before
-giving the first reading assignment. Naming that passage in the opening is fine
-when it is clearly presented as following the prerequisite bridge.
-
 ## Choose the requested route
 
-When a learner asks to learn a paper, guided learning is the default mode. Read
-the guided workflow before opening that session. An explicit request for a direct
-answer or report takes precedence over the interactive default.
+When a learner asks to learn a paper, artifact-guided learning is the default.
+Create the workbook with the prerequisite lesson and reading checkpoints in
+the first response. Briefly identify the source, inspected coverage, assumptions
+about the learner, and where to start. On a return visit, resume the workbook.
+Follow an explicit request for live chat guidance or a direct answer.
 
 | Mode | Observable request and route |
 | --- | --- |
-| Guided learning | Learning, beginner help, or stepwise reading: [guided workflow](references/guided-reading-workflow.md). |
+| Artifact-guided learning | Learning, beginner help, or stepwise reading uses the [workbook workflow](references/artifact-guided-workflow.md). |
+| Interactive guided learning | When the learner explicitly chooses chat-by-chat guidance, use the [interactive workflow](references/guided-reading-workflow.md) and its agreement step. |
 | Quick orientation | A first look or reading map: identify the source, bridge the first prerequisites, select a short reading route, and offer one first question. |
 | Deep evidence review | An audit or critical report: reconstruct the method and inspect its evidence using the review reference. In guided mode, check the learner's comprehension first; for a direct report, supply the reconstruction yourself. |
 | Implementation/reproduction | Code alignment or experiments: use the reproduction reference and report the verified level. |
@@ -52,7 +42,8 @@ unless the user requests research planning, extension, or project transfer.
 
 | Need | Reference |
 | --- | --- |
-| Opening, original reading, teach-back, completion | [Guided reading workflow](references/guided-reading-workflow.md) |
+| Workbook creation, checkpoint updates, final review | [Artifact-guided workflow](references/artifact-guided-workflow.md) |
+| Live chat guidance by explicit request | [Interactive guided workflow](references/guided-reading-workflow.md) |
 | Prerequisite or passage teaching | [Explanation standard](references/explanation-standard.md) |
 | Claim support, provenance, criticism | [Evidence and review](references/evidence-and-review.md) |
 | Original visuals, notation, operations | [Figures and equations](references/figures-and-equations.md) |
