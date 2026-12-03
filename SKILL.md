@@ -18,6 +18,10 @@ learner's goal and assumed starting level, available source/version and inspecte
 coverage, proposed phases, AI and learner responsibilities, and any missing source
 or decision that could change the route. Mark unverified identity as unverified;
 update it after inspection. Keep this disclosure proportional to the request.
+For guided learning, make the first transition explicit: after route agreement,
+teach only the smallest prerequisites needed for the anticipated passage before
+giving the first reading assignment. Naming that passage in the opening is fine
+when it is clearly presented as following the prerequisite bridge.
 
 ## Choose the requested route
 

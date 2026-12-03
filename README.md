@@ -184,10 +184,10 @@ learning outcomes.
   attribution, and the skill package.
 - **15 standalone project checks** cover bilingual parity, public links, examples,
   governance files, accessible SVGs, CI, and badges.
-- **Ten behavior scenarios** define guided reading, direct explanation, evidence,
-  and reproduction expectations. Seven have recorded fresh-context samples;
-  scenarios 8–10 are new regression specifications and are not yet claimed as
-  independent behavioral passes.
+- **Eleven behavior scenarios** define guided reading, direct explanation,
+  evidence, and reproduction expectations. Eight have recorded fresh-context
+  samples; scenarios 8–10 remain regression specifications without independent
+  behavioral passes, while scenario 11 records the repaired first-bridge flow.
 - The abstract-only scenario initially missed a future full-text reading plan;
   the narrow correction and a neighboring critique-deferral case were rerun.
 

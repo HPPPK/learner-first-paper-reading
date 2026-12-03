@@ -98,6 +98,12 @@ RELATIONSHIPS = {
         r"\b(?:route|plan|process)\b.{0,100}?\b(?:pause|wait)\b"
         r".{0,100}?\b(?:before proceeding|before starting|until (?:they|the learner|the user) agree)\b",
     ),
+    "agreement leads to a prerequisite bridge before reading": (
+        r"\bafter (?:the )?(?:learner's |user's )?(?:route )?agreement\b.{0,140}?"
+        r"\b(?:teach|explain|provide|build)\b.{0,80}?\b(?:smallest|minimal|only)\b"
+        r".{0,80}?\bprerequisite(?:s| bridge)?\b.{0,140}?\bbefore\b.{0,80}?"
+        r"\b(?:first )?reading assignment\b",
+    ),
     "accurate comprehension before critique": (
         r"\b(?:enter|begin|start|perform|allow|permit|proceed to)\b.{0,60}?"
         r"\b(?:critical review|reviewer(?:-style)? critique|critique)\b"
@@ -386,6 +392,7 @@ class SkillContract(unittest.TestCase):
         for relationship in (
             "opening before substantive analysis",
             "guided route agreement before proceeding",
+            "agreement leads to a prerequisite bridge before reading",
         ):
             with self.subTest(relationship=relationship):
                 self.assertTrue(
@@ -403,6 +410,7 @@ class SkillContract(unittest.TestCase):
             "completion target": r"artifact|outcome|completion target|end of (?:the )?session",
             "missing source or decision": r"missing|unavailable|unresolved decision",
         })
+        self.assertIn("## Scenario 11:", self.read("tests/scenarios.md"))
 
     def test_guided_route_builds_a_private_paper_map_before_the_first_assignment(self):
         guided = self.read("references/guided-reading-workflow.md")
@@ -683,6 +691,7 @@ class ContractRelationshipChecks(unittest.TestCase):
             "external material is labeled Background": "Label external material as Background.",
             "background stays separate from focal evidence": "Keep external background separate from the focal paper's evidence.",
             "authoritative sources rank above blogs": "Prefer original papers, publisher pages, official code, textbooks, and university material over blogs.",
+            "agreement leads to a prerequisite bridge before reading": "After route agreement, teach only the minimal prerequisites before the first reading assignment.",
         }
         for relationship, instruction in cases.items():
             with self.subTest(relationship=relationship):

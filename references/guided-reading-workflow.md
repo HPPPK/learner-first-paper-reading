@@ -15,7 +15,7 @@ connected prose is sufficient:
 | --- | --- |
 | Goal and starting level | What the learner wants to understand or do; a capable beginner is the assumption when prior knowledge is unstated. |
 | Source and coverage | Title or supplied identifier, available source/version, and what has actually been inspected. Say when only an abstract or excerpt is available. |
-| Phases | The proposed path from minimal prerequisites and selected original reading to teach-back, evidence checking, and an appropriate completion check. |
+| Phases | The proposed path from route agreement to the smallest prerequisites for the selected passage, then original reading, teach-back, evidence checking, and an appropriate completion check. |
 | Roles | The AI teaches blocking concepts, maps sources, and checks reasoning; the learner reads selected original material and records an interpretation in their own words. |
 | Pause points | Where the learner agrees to the route, reads the source, and answers a diagnostic question. |
 | Completion target | The independent reconstruction or bounded artifact expected by the end of the session. |
@@ -27,6 +27,11 @@ learner has already explicitly agreed to this route in the current session,
 briefly acknowledge that agreement and begin the next agreed step. A user who
 requests a different pace or direct explanation has changed the route; follow
 that request rather than repeatedly asking for the original agreement.
+
+Make the first transition visible in the opening: after route agreement, teach
+only the smallest prerequisites needed for the anticipated passage before giving
+the first reading assignment. The opening may name that passage, but present it
+as following the bridge rather than as the learner's immediate next action.
 
 For a focused explanation or explicit non-interactive report, compress the
 opening fields into a brief disclosure and deliver the answer immediately.
@@ -57,6 +62,10 @@ example, precise definition or operation, paper role, and boundary. Use the
 explanation reference for the full standard. Keep external background attributed
 and linked to authoritative material, separate from the paper's evidence.
 Avoid supplying the whole paper interpretation before the learner reads.
+Build this bridge backward from the first passage and its diagnostic question:
+include a concept only when the learner needs it for that material or question.
+Concepts needed only for later figures, equations, theorems, or implementation
+remain deferred instead of becoming a whole-paper prerequisite syllabus.
 
 ## Give a reading assignment and pause
 

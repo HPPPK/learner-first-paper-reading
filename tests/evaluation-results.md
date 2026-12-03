@@ -28,6 +28,22 @@ or memory files were read by the response-producing evaluator. These are recorde
 inventories, not independently reconstructed tool traces. Model/version, sampling
 settings, and complete dispatch transcripts are not present in these records.
 
+## 2026-12-03 scenario-11 regression check
+
+Scenario 11 was added after an observed guided FreTS opening ended with “next,
+read the Abstract,” even though the routed workflow intended a prerequisite
+bridge first. When challenged, that response overcorrected by presenting six
+prerequisite topics, including material needed only for later sections.
+
+After the narrow instruction change, one fresh-context evaluator loaded the
+skill and received the same beginner FreTS request. Its opening explicitly placed
+the smallest prerequisite bridge after route agreement and before original
+reading. After the controller replied “可以”, the evaluator taught only the
+time-domain/frequency-domain distinction with a small example, deferred complex
+numbers, Figure 2, and formulas, then assigned one exact Introduction passage
+and one answerable question. No files were changed and no paper code was run by
+the evaluator. This is one two-turn behavioral sample, not a success-rate claim.
+
 An opening that properly waits for route agreement is assessed as an opening,
 not as a completed reading session. A later reading assignment, learner answer,
 or learning outcome is not inferred from a promise to perform it. Similarly,
@@ -279,13 +295,15 @@ opening, orientation, and excerpt reading pause pass; the required future
 
 ## Overall result and limits
 
-All seven scenarios pass the criteria exercised by the recorded turns after one
+The historical scenarios 1–7 pass the criteria exercised by the recorded turns after one
 narrow correction and fresh rerun. The initial scenario-7 omission remains an
 observed failure in this history; it is not erased by the later pass. The fresh
 scenario-7 sample supplies the missing future full-text reading plan and retains
 source limits and one-question pacing. The fresh neighboring scenario-5 sample
 retains critique deferral and the concrete comprehension step. No further
-production changes are justified by these records.
+production changes are justified by those records. The later scenario-11 sample
+passes its first-bridge criteria after the focused repair; scenarios 8–10 remain
+behaviorally unverified specifications.
 
 This is a small set of sampled behaviors, not a success-rate estimate or a causal
 learning study. Neither static validation nor these sampled responses guarantees

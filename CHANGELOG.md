@@ -6,6 +6,19 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Guided openings now state the first transition explicitly: route agreement,
+  the smallest just-in-time prerequisite bridge, and only then the first reading
+  assignment.
+- Prerequisite bridges now defer concepts needed only for later figures,
+  equations, theorems, or implementation instead of becoming whole-paper syllabi.
+
+### Added
+
+- A regression scenario covering the observed FreTS opening failure and its
+  two-turn fresh-context verification.
+
 ## [0.1.3] - 2026-11-28
 
 ### Added

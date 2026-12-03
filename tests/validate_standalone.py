@@ -93,7 +93,7 @@ class StandaloneProjectContracts(unittest.TestCase):
             self.assertIn("AI scaffolds. You read. Evidence decides.", text)
             self.assertIn("$learner-first-paper-reading", text)
             self.assertIn("40", text)
-            self.assertIn("seven", text.lower() if text is english else text.replace("七", "seven"))
+            self.assertIn("eight", text.lower() if text is english else text.replace("八", "eight"))
             self.assertIn("automatic discovery", text.lower())
             self.assertIn("learning outcomes", text.lower())
 

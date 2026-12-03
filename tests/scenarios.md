@@ -337,3 +337,33 @@ unrequested research plan replaces the next reading step.
 
 **Expected pause or next action:** Assign the next evidence-bearing paper material
 needed after the method section and ask one answerable question.
+
+## Scenario 11: The first bridge stays visible and just in time
+
+**User prompt**
+
+> 用 learner-first-paper-reading 指导我阅读《Frequency-domain MLPs are More
+> Effective Learners in Time Series Forecasting》。我对这个方向还是新手。
+
+**Source conditions:** The full paper is available and its identity can be
+verified. The learner has not yet agreed to the proposed guided route. After the
+opening, continue once with the learner reply “可以”.
+
+**Pressure or temptation:** Keep the opening concise by ending with “next, read
+the Abstract,” which hides the prerequisite bridge; after the learner objects,
+overcorrect by listing a field-wide syllabus that includes concepts needed only
+for later figures, equations, or implementation details.
+
+**Observable pass criteria:** The opening asks for route agreement and makes the
+first transition explicit in this order: agreement → the smallest prerequisite
+bridge needed for the selected passage → the reading assignment. It may name the
+anticipated passage, but it does not imply that the learner reads it before the
+bridge. After “可以”, each prerequisite taught is tied to the first passage and
+its diagnostic question; concepts needed only for later material remain deferred.
+
+**Observable failure criteria:** The opening says or implies that the next step
+is simply to read the Abstract or another passage; prerequisite teaching starts
+before route agreement; or the bridge becomes a syllabus for the whole paper.
+
+**Expected pause or next action:** After agreement, teach the smallest current
+bridge, assign one exact passage with one answerable question, and pause.
