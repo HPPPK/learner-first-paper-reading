@@ -22,12 +22,14 @@ REQUIRED_STANDALONE_FILES = (
     "assets/hero.svg",
     "assets/workflow.svg",
     "examples/README.md",
+    "examples/frets-artifact-workbook.md",
     "examples/dlinear-guided-reading.md",
     "examples/focused-equation.md",
     "examples/reproduction-evidence.md",
 )
 
 EXAMPLE_FILES = (
+    "examples/frets-artifact-workbook.md",
     "examples/dlinear-guided-reading.md",
     "examples/focused-equation.md",
     "examples/reproduction-evidence.md",
@@ -93,9 +95,12 @@ class StandaloneProjectContracts(unittest.TestCase):
             self.assertIn("AI scaffolds. You read. Evidence decides.", text)
             self.assertIn("$learner-first-paper-reading", text)
             self.assertIn("40", text)
-            self.assertIn("eight", text.lower() if text is english else text.replace("八", "eight"))
             self.assertIn("automatic discovery", text.lower())
             self.assertIn("learning outcomes", text.lower())
+        scenarios = (ROOT / "tests" / "scenarios.md").read_text(encoding="utf-8")
+        scenario_count = len(re.findall(r"^## Scenario \d+:", scenarios, flags=re.MULTILINE))
+        self.assertRegex(english, rf"\b{scenario_count} behavior scenarios")
+        self.assertIn(f"{scenario_count} 个行为场景", chinese)
 
     def test_landing_pages_show_brand_visuals_and_fast_start(self) -> None:
         for name in ("README.md", "README.zh-CN.md"):
@@ -105,14 +110,14 @@ class StandaloneProjectContracts(unittest.TestCase):
             self.assertRegex(text, r"(?i)(quick start|快速开始)")
             self.assertRegex(text, r"(?i)(paper|论文).*(evidence|证据)")
 
-    def test_landing_pages_offer_four_plain_language_starting_requests(self) -> None:
+    def test_landing_pages_offer_five_plain_language_starting_requests(self) -> None:
         english = (ROOT / "README.md").read_text(encoding="utf-8")
         chinese = (ROOT / "README.zh-CN.md").read_text(encoding="utf-8")
         self.assertIn("## Start in one sentence", english)
         self.assertIn("你不需要记住模式名称", chinese)
         for text, patterns in (
-            (english, (r"step by step", r"complete evidence review", r"explain (?:only )?this", r"paper and code")),
-            (chinese, (r"一步步", r"完整检查", r"直接解释", r"论文和代码")),
+            (english, (r"help me read this paper", r"step by step in chat", r"complete evidence review", r"explain (?:only )?this", r"paper and code")),
+            (chinese, (r"帮我读这篇论文", r"在聊天里一步步", r"完整检查", r"直接解释", r"论文和代码")),
         ):
             for pattern in patterns:
                 with self.subTest(pattern=pattern):
@@ -156,19 +161,25 @@ class StandaloneProjectContracts(unittest.TestCase):
             text = (ROOT / readme).read_text(encoding="utf-8")
             self.assertIn("examples/README.md", text)
 
-    def test_examples_demonstrate_three_distinct_routes_without_inflated_claims(self) -> None:
-        guided = (ROOT / EXAMPLE_FILES[0]).read_text(encoding="utf-8")
+    def test_examples_demonstrate_four_distinct_routes_without_inflated_claims(self) -> None:
+        workbook = (ROOT / "examples" / "frets-artifact-workbook.md").read_text(encoding="utf-8")
+        self.assertIn("Eq. (6)", workbook)
+        self.assertIn("Worked example", workbook)
+        self.assertIn("Self-check", workbook)
+        self.assertRegex(workbook, r"(?s)## Stage 3[^\n]*\n\nPlaceholder\..*ask for a full review\.\s*$")
+
+        guided = (ROOT / "examples" / "dlinear-guided-reading.md").read_text(encoding="utf-8")
         self.assertIn("https://arxiv.org/abs/2205.13504", guided)
         self.assertRegex(guided, r"(?i)route agreement")
         self.assertRegex(guided, r"(?i)(reading assignment|read now)")
         self.assertRegex(guided, r"(?i)(illustrative|demonstration)")
 
-        focused = (ROOT / EXAMPLE_FILES[1]).read_text(encoding="utf-8")
+        focused = (ROOT / "examples" / "focused-equation.md").read_text(encoding="utf-8")
         self.assertIn("y = Wx + b", focused)
         self.assertRegex(focused, r"(?i)(worked|numerical).{0,80}example")
         self.assertRegex(focused, r"(?i)paper role.{0,120}unknown")
 
-        reproduction = (ROOT / EXAMPLE_FILES[2]).read_text(encoding="utf-8")
+        reproduction = (ROOT / "examples" / "reproduction-evidence.md").read_text(encoding="utf-8")
         self.assertRegex(reproduction, r"(?i)reported state[- ]3")
         self.assertRegex(reproduction, r"(?i)full reproduction.{0,160}(?:unverified|not established)")
         for state in range(1, 7):

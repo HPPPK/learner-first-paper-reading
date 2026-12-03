@@ -1,12 +1,12 @@
 # Curated examples
 
-These examples show the public behavior contract in three different routes. They
-are compact, edited demonstrations—not transcripts of completed learning studies
-and not evidence that every agent host will behave identically.
+These curated examples show what the skill should deliver for four kinds of
+requests. For evidence from sampled sessions, see the evaluation record below.
 
 | Example | Route | What to inspect |
 | --- | --- | --- |
-| [Guided DLinear reading](dlinear-guided-reading.md) | Guided learning | Opening contract, route agreement, minimal scaffold, original-paper assignment |
+| [FreTS reading workbook](frets-artifact-workbook.md) | Default workbook-guided learning | Worked MLP lesson, original-paper checkpoint, learner notes, and a gated review placeholder |
+| [Guided DLinear reading](dlinear-guided-reading.md) | Interactive guidance in chat | Route agreement, prerequisite bridge, and original-paper assignment |
 | [Focused equation explanation](focused-equation.md) | Direct explanation | Mechanism, dimensions, worked example, boundary |
 | [Reproduction evidence](reproduction-evidence.md) | Implementation/reproduction | Reported state-3 evidence and the six-state boundary |
 

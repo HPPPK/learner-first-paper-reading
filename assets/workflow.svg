@@ -1,28 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-labelledby="flow-title flow-desc">
-  <title id="flow-title">Learner-first paper reading workflow</title>
-  <desc id="flow-desc">Five stages connect the inspected source to prerequisite scaffolding, original reading, learner teach-back, and an evidence boundary check.</desc>
-  <rect width="1200" height="260" rx="24" fill="#07111F"/>
-  <path d="M160 130 H1040" stroke="#42D3C5" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" text-anchor="middle">
-    <g transform="translate(140 130)">
-      <circle r="48" fill="#10243B" stroke="#42D3C5" stroke-width="3"/><text y="7" fill="#F4F8FC" font-size="25" font-weight="750">01</text>
-      <text y="82" fill="#B9CBDD" font-size="17" font-weight="650">SOURCE</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="316" viewBox="0 0 1200 316" role="img" aria-labelledby="flow-title flow-desc">
+  <title id="flow-title">The paper reading workbook</title>
+  <desc id="flow-desc">After inspecting the source, the first response saves a workbook with a prerequisite lesson and original-paper checkpoints. It adds the final evidence review to that same workbook only after the reader explicitly reports finishing the paper or requests a full review. The workbook stores notes and checkpoint progress.</desc>
+  <rect width="1200" height="316" rx="24" fill="#07111F"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="40" y="52" fill="#F4F8FC" font-size="32" font-weight="700">The paper reading workbook</text>
+    <text x="40" y="86" fill="#B9CBDD" font-size="22">The first response checks the source and saves Stages 1 and 2.</text>
+
+    <rect x="40" y="112" width="344" height="133" rx="16" fill="#10243B" stroke="#42D3C5" stroke-width="2"/>
+    <rect x="428" y="112" width="344" height="133" rx="16" fill="#10243B" stroke="#42D3C5" stroke-width="2"/>
+    <rect x="816" y="112" width="344" height="133" rx="16" fill="#152941" stroke="#F3B562" stroke-width="2" stroke-dasharray="7 5"/>
+    <path d="M395 180 h22 m-7 -6 l7 6 -7 6" fill="none" stroke="#42D3C5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M783 180 h22 m-7 -6 l7 6 -7 6" fill="none" stroke="#F3B562" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <g font-size="18" font-weight="700">
+      <text x="62" y="145" fill="#42D3C5">STAGE 1</text>
+      <text x="450" y="145" fill="#42D3C5">STAGE 2</text>
+      <text x="838" y="145" fill="#F3B562">STAGE 3</text>
     </g>
-    <g transform="translate(370 130)">
-      <circle r="48" fill="#10243B" stroke="#42D3C5" stroke-width="3"/><text y="7" fill="#F4F8FC" font-size="25" font-weight="750">02</text>
-      <text y="82" fill="#B9CBDD" font-size="17" font-weight="650">SCAFFOLD</text>
+    <g fill="#F4F8FC" font-size="26" font-weight="700">
+      <text x="62" y="178">Learn the prerequisites</text>
+      <text x="450" y="178">Read the original</text>
+      <text x="838" y="178">Review the evidence</text>
     </g>
-    <g transform="translate(600 130)">
-      <circle r="52" fill="#152941" stroke="#F3B562" stroke-width="4"/><text y="7" fill="#F3B562" font-size="25" font-weight="800">03</text>
-      <text y="86" fill="#F3C98D" font-size="17" font-weight="750">YOU READ</text>
+    <g fill="#B9CBDD" font-size="20">
+      <text x="62" y="206">Mechanism, worked example,</text>
+      <text x="62" y="230">paper connection, self-check</text>
+      <text x="450" y="206">Exact checkpoints, questions,</text>
+      <text x="450" y="230">and space for your notes</text>
+      <text x="838" y="206">When you say you finished</text>
+      <text x="838" y="230">or ask for a full review</text>
     </g>
-    <g transform="translate(830 130)">
-      <circle r="48" fill="#10243B" stroke="#42D3C5" stroke-width="3"/><text y="7" fill="#F4F8FC" font-size="25" font-weight="750">04</text>
-      <text y="82" fill="#B9CBDD" font-size="17" font-weight="650">TEACH BACK</text>
-    </g>
-    <g transform="translate(1060 130)">
-      <circle r="48" fill="#10243B" stroke="#42D3C5" stroke-width="3"/><text y="7" fill="#F4F8FC" font-size="25" font-weight="750">05</text>
-      <text y="82" fill="#B9CBDD" font-size="17" font-weight="650">EVIDENCE</text>
-    </g>
+
+    <text x="40" y="285" fill="#B9CBDD" font-size="22">Resume from the saved workbook. Your notes and checkpoint stay with it.</text>
   </g>
 </svg>

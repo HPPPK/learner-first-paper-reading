@@ -2,6 +2,10 @@
 
 ## Conditions and evidence boundaries
 
+The samples below used the earlier chat-first instructions and retain the
+scenario numbers in effect at the time. Fresh-context verification of the
+current workbook workflow is pending.
+
 Assessment date: 2026-11-26. This assessment compares actual recorded responses
 with the observable criteria in [scenarios.md](scenarios.md), rather than scoring
 fluency, the scenario's stated temptation, or the presence of instruction text.

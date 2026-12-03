@@ -6,18 +6,28 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-### Fixed
+Changes prepared for v0.2.0. Release pending.
 
-- Guided openings now state the first transition explicitly: route agreement,
-  the smallest just-in-time prerequisite bridge, and only then the first reading
-  assignment.
-- Prerequisite bridges now defer concepts needed only for later figures,
-  equations, theorems, or implementation instead of becoming whole-paper syllabi.
+### Changed
+
+- Create a persistent workbook at the first request to learn a paper. Stage 1
+  teaches the immediate prerequisites with worked examples. Stage 2 assigns
+  exact original-paper checkpoints. Chat-by-chat guidance remains available
+  by explicit request and starts with route agreement.
+- Use the saved workbook to resume, record detours at the same checkpoint, and
+  preserve learner edits. Add the Stage 3 evidence review after the learner
+  explicitly finishes the paper or asks for the full review.
+- Prefer editable Notemaker HTML when available, save Markdown when rendering
+  is unavailable, and disclose if a workbook can only be delivered in chat.
+  Reserve PDF for the final archive and create DOCX on request.
 
 ### Added
 
-- A regression scenario covering the observed FreTS opening failure and its
-  two-turn fresh-context verification.
+- A FreTS workbook example, a revised workflow diagram, and behavioral
+  specifications for workbook creation, detours, and the review trigger.
+- A historical evaluation record for the FreTS prerequisite bridge under the
+  earlier chat-first instructions. Fresh-context verification of the new
+  workbook workflow is pending.
 
 ## [0.1.3] - 2026-11-28
 

@@ -20,13 +20,10 @@
 
 **AI scaffolds. You read. Evidence decides.**
 
-An Agent Skill for people who want to understand a research paper rather than
-receive another polished summary. It teaches only the prerequisites needed for
-the next passage, sends the learner back to the original source, checks their
-explanation, and keeps claims inside the evidence actually inspected.
-
-The intended finish line is simple: you can explain the paper's problem, method,
-evidence, and valid scope in your own words.
+An Agent Skill that helps you read a research paper and explain its problem,
+method, evidence, and scope in your own words. Ask for help reading a paper and
+the first response creates a workbook with a prerequisite lesson and reading
+checkpoints. Return to the same workbook as you read.
 
 ## Why learner-first?
 
@@ -36,7 +33,7 @@ intellectual work.
 
 | Summary-first interaction | Learner-first interaction |
 | --- | --- |
-| AI gives the complete interpretation | AI proposes a route and teaches the minimum prerequisite |
+| AI gives the complete interpretation | AI saves the reading route and teaches the prerequisites for the first checkpoint |
 | The paper becomes optional | The learner reads a short, located passage or visual |
 | Confidence substitutes for evidence | **Paper**, **Background**, **Analyst**, and **Unknown** stay separate |
 | Criticism arrives before understanding | Reviewer-style criticism waits for a comprehension gate |
@@ -47,57 +44,57 @@ intellectual work.
 You do not need to remember mode names. Say how you want to read, and the skill
 will choose the route.
 
-### Learn step by step with AI
+### Read a paper with a workbook
 
-> Use $learner-first-paper-reading to help me read this paper step by step. I am
-> new to the topic; teach one important idea at a time.
+> Use $learner-first-paper-reading to help me read this paper.
+
+Attach the paper or share a link. By default, this one request gives you a saved
+Stage 1 lesson and Stage 2 checkpoints in the first response, with one checkpoint
+to start. The workbook has a Stage 3 placeholder for later.
+
+### Work through the paper live in chat
+
+> Use $learner-first-paper-reading to guide me step by step in chat, without a workbook. Explain the route and wait for me to agree before we start.
 
 ### Let AI review the full paper first
 
-> Use $learner-first-paper-reading to run a complete evidence review of this
-> paper. Analyze the question, method, key experiments, evidence boundaries, and
-> limitations. Do not automatically create a research plan.
+> Use $learner-first-paper-reading to give me a complete evidence review of this paper now, covering the question, method, key experiments, and limitations. Skip research planning.
 
 ### Explain only this part
 
-> Use $learner-first-paper-reading to explain only this formula, passage, or
-> figure. Assume I have not learned the prerequisite concepts.
+> Use $learner-first-paper-reading to explain only this formula, passage, or figure for a beginner.
 
 ### Check a reproduction
 
-> Use $learner-first-paper-reading to compare the paper and code. Tell me which
-> reproduction level is currently supported and what evidence is still missing.
-
-## A 30-second example
-
-> **Learner:** I am new to time-series forecasting. Help me read the DLinear
-> paper step by step.
->
-> **Assistant:** Our goal is for you to explain the research question, method,
-> and evidence independently. I will first verify the source, teach only the
-> background needed for one short passage, and then pause for your reading and
-> interpretation. You will read the original material and explain it back. Does
-> that route fit your goal?
-
-The pause is intentional. The assistant has not replaced the paper or the
-learner's interpretation.
+> Use $learner-first-paper-reading to compare the paper and code, identify the supported reproduction level, and show what evidence is missing.
 
 ## How it works
 
 <p align="center">
-  <img src="assets/workflow.svg" alt="Source, scaffold, read, teach back, evidence check" width="100%">
+  <img src="assets/workflow.svg" alt="After source inspection, the saved workbook starts with a prerequisite lesson and original-paper checkpoints. A final evidence review is added when you finish reading or request a full review." width="100%">
 </p>
 
-1. **Set the route.** State the learner's goal, assumed level, source coverage,
-   roles, pauses, and completion target before substantive guided analysis.
-2. **Bridge one prerequisite.** Explain the problem, mechanism, a small example,
-   the precise definition, the paper role, and the boundary.
-3. **Return to the paper.** Assign one located passage, figure, table, or equation
-   and one consequential question.
-4. **Use teach-back.** Accurate explanations move forward; demonstrated gaps get
-   targeted reteaching and another look at the source.
-5. **Audit evidence.** Connect claims to inspected evidence and limits. Finish
-   with a closed-book explanation and explicit unknowns.
+1. **Stage 1 — Learn the prerequisites.** The skill checks the source and records
+   what it inspected. It teaches the concepts you need for the first checkpoint
+   with a worked example, a connection to the paper, and a self-check.
+2. **Stage 2 — Read the original.** Each checkpoint gives an exact source
+   location, what to read and why, one question you can answer from that material,
+   and space for your notes. Detours return you to the same checkpoint.
+3. **Stage 3 — Review the evidence.** The placeholder opens only when you say
+   “I've finished reading the paper” or ask “Add the full evidence review to my
+   workbook.” The skill fills it in the same workbook, preserving your notes
+   and linking claims to the original evidence and its limits.
+
+Chat is the control channel for questions and requests. The saved workbook is
+the canonical record of your notes and progress. When you return, the skill
+reads it to pick up at your current checkpoint.
+
+With Notemaker available, the preferred format is editable HTML with a launcher
+that saves changes back to the workbook. If the renderer is unavailable or
+fails, the skill saves a Markdown workbook with the same fields. If the host
+cannot write files, it gives you the workbook in chat and states that it was
+unsaved. Keep your latest copy to resume from it. PDF is for archiving after
+Stage 3. Ask explicitly if you need DOCX.
 
 ### Four voices
 
@@ -110,13 +107,14 @@ learner's interpretation.
 
 ## Modes
 
-- **Guided learning** — the default when someone asks to learn a paper.
+- **Workbook-guided learning** — the default when someone asks to learn a paper.
+- **Interactive guidance** — opt in to chat-by-chat reading with a route-agreement pause.
 - **Quick orientation** — source identity, prerequisite map, selective route, and
   first reading question.
 - **Focused explanation** — explain one passage, formula, figure, or concept now,
   without forcing a guided session.
-- **Deep evidence review** — claim, comparison, uncertainty, and limitation review
-  after the method and evidence have been reconstructed.
+- **Deep evidence review** — claim, comparison, uncertainty, and limitation review,
+  added at Stage 3 or delivered immediately when requested as a direct report.
 - **Implementation/reproduction** — paper-to-code mapping and six distinct
   evidence states, from conceptual understanding to full reported coverage.
 
@@ -157,9 +155,7 @@ Compatibility is not a claim that every host has been tested.
 ### Start a paper
 
 ```text
-Use $learner-first-paper-reading to help me learn the attached paper.
-I am new to this field. Propose a route, teach the prerequisites for one short
-reading assignment, and pause for my own interpretation.
+Use $learner-first-paper-reading to help me read the attached paper.
 ```
 
 In Claude Code, use `/learner-first-paper-reading` with the same request. For a
@@ -168,14 +164,16 @@ equation, or figure.
 
 ## See it in action
 
-The [curated examples](examples/README.md) show three distinct routes:
+The [curated examples](examples/README.md) show four routes:
 
-- a guided DLinear opening that pauses for route agreement and original reading;
+- a FreTS workbook with a worked MLP lesson, an exact reading checkpoint, and
+  the review placeholder;
+- an interactive DLinear opening that pauses for route agreement;
 - a direct, worked explanation of `y = Wx + b`; and
 - an evidence ledger that classifies a reported forward pass as state 3 only.
 
-They are inspectable demonstrations, not proof of universal behavior or measured
-learning outcomes.
+Each example shows how to handle an individual request and records what its
+evidence can support.
 
 ## What is tested
 
@@ -184,12 +182,10 @@ learning outcomes.
   attribution, and the skill package.
 - **15 standalone project checks** cover bilingual parity, public links, examples,
   governance files, accessible SVGs, CI, and badges.
-- **Eleven behavior scenarios** define guided reading, direct explanation,
-  evidence, and reproduction expectations. Eight have recorded fresh-context
-  samples; scenarios 8–10 remain regression specifications without independent
-  behavioral passes, while scenario 11 records the repaired first-bridge flow.
-- The abstract-only scenario initially missed a future full-text reading plan;
-  the narrow correction and a neighboring critique-deferral case were rerun.
+- **15 behavior scenarios** specify workbook, interactive reading, direct
+  explanation, evidence, and reproduction behavior. Historical fresh-context
+  samples cover eight cases (1–7 and 11) under earlier instructions. Fresh-context
+  verification of the new workbook workflow is pending.
 
 These checks do not establish universal agent behavior, automatic discovery
 across clients, or improved learning outcomes. No completed controlled learning
