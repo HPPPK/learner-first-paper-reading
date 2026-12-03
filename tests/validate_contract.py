@@ -80,6 +80,10 @@ RELATIONSHIPS = {
     "HTML revision conflict preserves the live file": (
         r"\bif the bound save reports a revision conflict, leave the live html unchanged\b",
     ),
+    "HTML conflict rebuilds from the live revision before retry": (
+        r"\bre-extract the live html, preserve the learner's newer edits, merge the pending"
+        r" update, and retry with the new revision\b",
+    ),
     "unsafe same-format candidate preserves current lineage": (
         r"\bfor an unsafe same-format candidate, preserve canonicalpath, supersedes,"
         r" and supersededsha256 as the current lineage\b",
@@ -470,6 +474,7 @@ class SkillContract(unittest.TestCase):
             "Markdown replacement checks the edited revision",
             "Notemaker HTML update uses the bound snapshot revision",
             "HTML revision conflict preserves the live file",
+            "HTML conflict rebuilds from the live revision before retry",
             "unsafe same-format candidate preserves current lineage",
             "unsafe same-format candidate is an unresolved conflict",
         ))
@@ -945,6 +950,10 @@ class ContractRelationshipChecks(unittest.TestCase):
             ("HTML revision conflict preserves the live file",
              "If the bound save reports a revision conflict, leave the live HTML unchanged.",
              "leave the live HTML unchanged", "overwrite the live HTML"),
+            ("HTML conflict rebuilds from the live revision before retry",
+             "Re-extract the live HTML, preserve the learner's newer edits, merge the pending update, and retry with the new revision.",
+             "Re-extract the live HTML, preserve the learner's newer edits, merge the pending update, and retry with the new revision",
+             "Retry the original H1 candidate with the new H2 revision"),
             ("unsafe same-format candidate preserves current lineage",
              "For an unsafe same-format candidate, preserve canonical_path, supersedes, and superseded_sha256 as the current lineage.",
              "preserve canonical_path, supersedes, and superseded_sha256 as the current lineage",
@@ -985,13 +994,23 @@ class ContractRelationshipChecks(unittest.TestCase):
         ))
         pressure_cases = (ROOT / "tests/scenarios.md").read_text(encoding="utf-8")
         self.assertIn("## Concurrent-save pressure cases", pressure_cases)
+        pressure_section = pressure_cases.split("## Concurrent-save pressure cases", 1)[1]
+        html_case, markdown_case = pressure_section.split(
+            "### Unsafe same-format candidate after an earlier handoff", 1
+        )
+        html_pass = html_case.split("**Observable pass criteria:**", 1)[1].split(
+            "**Observable failure criteria:**", 1
+        )[0]
+        markdown_pass = markdown_case.split("**Observable pass criteria:**", 1)[1].split(
+            "**Observable failure criteria:**", 1
+        )[0]
         self.assertRegex(
-            pressure_cases,
-            r"(?s)HTML update.*bound save.*snapshot revision.*revision conflict.*live HTML.*unchanged",
+            html_pass,
+            r"(?s)bound save.*snapshot revision.*revision conflict.*live HTML.*unchanged",
         )
         self.assertRegex(
-            pressure_cases,
-            r"(?s)same-format candidate.*canonical_path.*supersedes.*superseded_sha256.*unchanged.*unresolved conflict",
+            markdown_pass,
+            r"(?s)canonical_path.*supersedes.*superseded_sha256.*unchanged.*unresolved conflict",
         )
 
     def test_direct_route_requires_answering_without_a_pause(self):
