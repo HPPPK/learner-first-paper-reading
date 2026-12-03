@@ -73,6 +73,20 @@ RELATIONSHIPS = {
         r"\bfor markdown updates, compare the live file with the snapshot digest immediately"
         r" before atomic replacement\b",
     ),
+    "Notemaker HTML update uses the bound snapshot revision": (
+        r"\bfor notemaker html updates, submit the candidate model through the bound save endpoint"
+        r" with the snapshot revision\b",
+    ),
+    "HTML revision conflict preserves the live file": (
+        r"\bif the bound save reports a revision conflict, leave the live html unchanged\b",
+    ),
+    "unsafe same-format candidate preserves current lineage": (
+        r"\bfor an unsafe same-format candidate, preserve canonicalpath, supersedes,"
+        r" and supersededsha256 as the current lineage\b",
+    ),
+    "unsafe same-format candidate is an unresolved conflict": (
+        r"\brecord the candidate path and snapshot revision in (?:an|the) unresolved conflict\b",
+    ),
     "prerequisites limited to next reading": (
         r"\bteach only\b.{0,60}?\bprerequisites\b.{0,60}?\bneeded\b"
         r".{0,60}?\bnext (?:selected )?(?:reading|passage|section)\b",
@@ -454,6 +468,10 @@ class SkillContract(unittest.TestCase):
             "handoff rechecks the converted revision",
             "changed source stops stale publication",
             "Markdown replacement checks the edited revision",
+            "Notemaker HTML update uses the bound snapshot revision",
+            "HTML revision conflict preserves the live file",
+            "unsafe same-format candidate preserves current lineage",
+            "unsafe same-format candidate is an unresolved conflict",
         ))
         self.assert_concepts(workflow, {
             "HTML output when Notemaker is available": (
@@ -921,6 +939,19 @@ class ContractRelationshipChecks(unittest.TestCase):
             ("Markdown replacement checks the edited revision",
              "For Markdown updates, compare the live file with the snapshot digest immediately before atomic replacement.",
              "before", "after"),
+            ("Notemaker HTML update uses the bound snapshot revision",
+             "For Notemaker HTML updates, submit the candidate model through the bound save endpoint with the snapshot revision.",
+             "submit", "replace"),
+            ("HTML revision conflict preserves the live file",
+             "If the bound save reports a revision conflict, leave the live HTML unchanged.",
+             "leave the live HTML unchanged", "overwrite the live HTML"),
+            ("unsafe same-format candidate preserves current lineage",
+             "For an unsafe same-format candidate, preserve canonical_path, supersedes, and superseded_sha256 as the current lineage.",
+             "preserve canonical_path, supersedes, and superseded_sha256 as the current lineage",
+             "replace canonical_path and supersedes"),
+            ("unsafe same-format candidate is an unresolved conflict",
+             "Record the candidate path and snapshot revision in an unresolved conflict.",
+             "Record", "Discard"),
         )
         for relationship, valid, old, new in mutations:
             self.check_cases(relationship, (
@@ -952,6 +983,16 @@ class ContractRelationshipChecks(unittest.TestCase):
             ("reversed", "When Norman is available, use host PDF tools; otherwise stop.", False),
             ("missing action", "If Norman is unavailable, request installation before using host PDF tools.", False),
         ))
+        pressure_cases = (ROOT / "tests/scenarios.md").read_text(encoding="utf-8")
+        self.assertIn("## Concurrent-save pressure cases", pressure_cases)
+        self.assertRegex(
+            pressure_cases,
+            r"(?s)HTML update.*bound save.*snapshot revision.*revision conflict.*live HTML.*unchanged",
+        )
+        self.assertRegex(
+            pressure_cases,
+            r"(?s)same-format candidate.*canonical_path.*supersedes.*superseded_sha256.*unchanged.*unresolved conflict",
+        )
 
     def test_direct_route_requires_answering_without_a_pause(self):
         common_cases = (

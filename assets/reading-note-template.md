@@ -13,6 +13,8 @@
 - Stage 3 status: awaiting completion or explicit full-review request
 - `canonical_path` (active file relative to the paper folder):
 - `supersedes` (previous file, or null):
+- `superseded_sha256` (revision of that retained previous file, or null):
+- Pending candidate/conflict paths and snapshot revisions (if any):
 - `last_updated` (date/time with zone of verified workflow update):
 
 Record your own interpretation before AI synthesis. Keep unanswered fields

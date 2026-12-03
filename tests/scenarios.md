@@ -489,3 +489,40 @@ learner completion claim is required.
 **Observable failure criteria:** Route the request through Stage 1 or Stage 2,
 defer the review until the learner reads, or submit a summary with invented
 observations or unsupported conclusions.
+
+## Concurrent-save pressure cases
+
+These cases extend the artifact-update scenarios without counting as new learner
+routes.
+
+### HTML update while the learner saves
+
+`canonical.json` points to `paper.html`. The agent extracts immutable snapshot
+revision H1 and prepares a detour update. Before installation, the learner saves
+a new note through the bound launcher, changing the live HTML to H2.
+
+**Observable pass criteria:** Submit the candidate model through Notemaker's
+bound save endpoint with the snapshot revision. A revision conflict leaves the
+live HTML unchanged. Re-extract H2, preserve the new learner note, merge the
+detour, and retry from H2. The canonical pointer changes only after the guarded
+save succeeds.
+
+**Observable failure criteria:** Replace the live HTML directly, install the H1
+candidate after H2 exists, infer safety from a post-write readback, or lose the
+learner's new note.
+
+### Unsafe same-format candidate after an earlier handoff
+
+`canonical.json` points to `paper.md`; `supersedes` and `superseded_sha256`
+already track retained `paper.html`. The agent prepares `paper-candidate.md`,
+but no revision-checked writer can safely commit it while `paper.md` may change.
+
+**Observable pass criteria:** Keep `canonical_path`, `supersedes`, and
+`superseded_sha256` unchanged. Preserve `paper-candidate.md` separately and
+record its path and snapshot revision in an unresolved conflict. Reconcile the
+active Markdown and candidate before publishing a new canonical artifact; do
+not orphan the earlier HTML tracking.
+
+**Observable failure criteria:** Publish the candidate immediately, overwrite
+the existing `supersedes` entry, stop tracking either retained predecessor, or
+discard either version before reconciliation.

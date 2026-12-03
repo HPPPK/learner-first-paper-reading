@@ -116,6 +116,16 @@ same bytes. For Notemaker HTML use the builder's `--extract` option on the
 snapshot; for Markdown edit a copy of its contents. Preserve learner-edited
 cells and IDs and stage the resulting candidate separately.
 
+Commit every same-format update through a revision-checked writer. For
+Notemaker HTML updates, submit the candidate model through the bound save
+endpoint with the snapshot revision. The bound endpoint is the only path that
+may replace the active HTML; rebuilding a candidate does not authorize a direct
+file replacement. If the bound save reports a revision conflict, leave the live
+HTML unchanged. Re-extract the live HTML, preserve the learner's newer edits,
+merge the pending update, and retry with the new revision. If the bound endpoint
+is unavailable, treat the HTML candidate as unsafe and follow the unresolved
+same-format procedure below.
+
 If Notemaker is unavailable or rendering fails, save the Markdown workbook at
 the same location with the `.md` extension. Read back the actual file and check
 the stages, active checkpoint, and learner text before reporting its path and
@@ -142,8 +152,13 @@ For Markdown updates, compare the live file with the snapshot digest immediately
 before atomic replacement. A mismatch requires restarting or recording a conflict.
 Use a revision-checked save when available. If a concurrent writer could change
 the file between comparison and replacement, keep the candidate at a separate
-path and use the guarded pointer handoff above. Before a pointer update after an
-in-place save, verify the live file still matches the saved candidate.
+path. For an unsafe same-format candidate, preserve `canonical_path`,
+`supersedes`, and `superseded_sha256` as the current lineage. Record the candidate
+path and snapshot revision in an unresolved conflict. Reconcile the live file and
+candidate before publishing either one; a same-format candidate does not invoke
+the format-handoff rule or replace the existing `supersedes` record. Before a
+pointer update after a successful in-place save, verify the live file still
+matches the saved candidate.
 
 On resume, open `canonical_path` from the manifest, regardless of extension or
 mtime. Read learner edits in that file even if its timestamp field is stale.

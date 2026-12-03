@@ -8,6 +8,15 @@ All notable changes to this project are documented here. The format follows
 
 Changes prepared for v0.2.0. Release pending.
 
+### Fixed
+
+- Route same-format Notemaker HTML updates through its revision-checked bound
+  save instead of replacing the active file. A stale update now leaves the
+  learner's newer save intact and must be rebuilt from that revision.
+- Keep the canonical pointer and earlier format lineage unchanged when a
+  same-format candidate cannot be committed safely. Preserve that candidate as
+  an unresolved conflict until its edits are reconciled.
+
 ### Changed
 
 - Create a persistent workbook at the first request to learn a paper. Stage 1

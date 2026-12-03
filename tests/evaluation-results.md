@@ -68,6 +68,31 @@ SHA-256 records and the isolated fallback manifest. This was one sampled run
 with directed follow-ups. It provides no measure of learner mastery, frequency
 of success or compatibility across hosts.
 
+## 2026-12-03 concurrent-save regression follow-up
+
+A fresh evaluator first applied the pre-fix workflow to two update races without
+seeing the tests, history, or proposed correction. For an HTML detour update, it
+found no specified guarded installation after the learner saved a newer H2
+through the launcher. For an unsafe Markdown candidate, it found that the single
+`supersedes` field could track either the earlier HTML or the old Markdown, but
+not both. This reproduced the two final-review gaps at the instruction level.
+
+After the workflow correction, one real Notemaker fixture started from H1,
+saved a learner note through the bound endpoint to create H2, and attempted the
+agent's stale H1 update. The endpoint returned 409 and the H2 file digest stayed
+unchanged. Re-extracting H2, merging the pending detour, and saving with H2
+produced H3 containing both entries. The SHA-256 prefixes were `d74374a8f1c`
+(H1), `ca67fd5d14d` (H2), and `d21ad7812d81` (H3).
+
+A separate fresh evaluator then applied the corrected instructions to both
+cases. It selected the bound revision-checked save and H2 re-extraction for
+HTML. For the unsafe same-format Markdown candidate it kept `canonical_path`,
+`supersedes`, and `superseded_sha256` unchanged, retained the candidate, and
+recorded an unresolved conflict pending reconciliation. The Markdown case was
+an instruction-pressure test rather than a concurrent filesystem execution.
+These checks do not establish universal agent compliance, browser UI behavior,
+or cross-host atomicity.
+
 ## 2026-12-03 scenario-11 regression check
 
 Scenario 11 was added after an observed guided FreTS opening ended with “next,
