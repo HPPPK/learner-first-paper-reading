@@ -23,7 +23,7 @@ Follow an explicit request for live chat guidance or a direct answer.
 | Artifact-guided learning | Learning, beginner help, or stepwise reading uses the [workbook workflow](references/artifact-guided-workflow.md). |
 | Interactive guided learning | When the learner explicitly chooses chat-by-chat guidance, use the [interactive workflow](references/guided-reading-workflow.md) and its agreement step. |
 | Quick orientation | A first look or reading map: identify the source, bridge the first prerequisites, select a short reading route, and offer one first question. |
-| Deep evidence review | An audit or critical report: reconstruct the method and inspect its evidence using the review reference. In guided mode, check the learner's comprehension first; for a direct report, supply the reconstruction yourself. |
+| Deep evidence review | During guided reading, check comprehension before critique. For a direct report or either workbook Stage 3 trigger, supply the source-grounded reconstruction yourself and assess its evidence. |
 | Implementation/reproduction | Code alignment or experiments: use the reproduction reference and report the verified level. |
 | Focused explanation | One term, passage, equation, figure, or table: use the explanation reference and the visual/equation reference where relevant. |
 

@@ -508,6 +508,13 @@ class SkillContract(unittest.TestCase):
         workflow = self.artifact_workflow()
         self.assert_relationships(workflow, ("artifact is canonical state",))
         self.assert_concepts(workflow, {
+            "resume follows the canonical record across formats": (
+                r"on resume, (?:open|read|follow) canonicalpath from the manifest"
+            ),
+            "divergent copies are preserved until merged": (
+                r"preserve both (?:files|copies)[^.]{0,120}record a conflict in the manifest"
+                r"[^.]{0,120}until merged"
+            ),
             "each checkpoint question is answerable from its exact assignment": (
                 r"\beach\b[^.]{0,70}\bcheckpoint\b[^.]{0,180}\bquestion\b"
                 r"[^.]{0,90}\banswerable\b[^.]{0,110}\b(?:assigned|selected|exact)\b"
@@ -544,6 +551,14 @@ class SkillContract(unittest.TestCase):
         scenarios = self.read("tests/scenarios.md")
         self.assertIn("## Scenario 10:", scenarios)
         self.assert_concepts(self.artifact_workflow(), {
+            "either review signal supplies the reconstruction without teach-back": (
+                r"on either (?:qualifying )?(?:signal|trigger)[^.]{0,160}"
+                r"supply the (?:source-grounded )?reconstruction[^.]{0,120}even without"
+                r"[^.]{0,40}teach-back"
+            ),
+            "unrecorded understanding stays unknown during review": (
+                r"mark (?:missing|unrecorded) teach-back[^.]{0,60}unknown"
+            ),
             "Stage 3 stays a placeholder until explicit completion or review": (
                 r"\bstage 3\b[^.]{0,80}\bplaceholder\b[^.]{0,90}\buntil\b[^.]{0,70}"
                 r"\b(?:learner|user)\b[^.]{0,45}\bexplicitly\b[^.]{0,90}"

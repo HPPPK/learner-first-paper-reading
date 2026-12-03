@@ -86,8 +86,10 @@ placeholder in place. On either qualifying signal, reopen the workbook, inspect
 the original sources, and add the supported review to its Stage 3 section.
 Use the [evidence and review standard](evidence-and-review.md) for claims,
 comparison conditions, direct observations, support strength, and limitations.
-If the learner requests a direct review before demonstrating comprehension,
-supply the reconstruction and identify any undemonstrated understanding.
+On either trigger, supply the source-grounded reconstruction and complete the
+review even without a recorded teach-back. Mark missing teach-back as
+**Unknown — learner understanding not recorded**. The guided comprehension
+check applies only before Stage 3.
 
 Separate **Learner** (their recorded words), **Paper** (anchored claims and
 observations), **Background** (linked explanatory sources), **Analyst** (your
@@ -105,8 +107,7 @@ source tools for the same evidence review. Omit Norman attribution on this path.
 ## Save and resume
 
 Default to `paper-reading/<slug>/<slug>-workbook.html` under the user's
-workspace, using a stable paper-specific slug. Reuse the matching workbook on
-later turns. When Notemaker is available, use its documented JSON v2 builder
+workspace, using a stable paper-specific slug. When Notemaker is available, use its documented JSON v2 builder
 to render HTML and create its paired bound launcher. Use its installed schema
 and scripts. Give the learner the launcher for Edit → Save to the same file.
 Before updating HTML, extract the current embedded model from the saved HTML
@@ -120,6 +121,26 @@ the stages, active checkpoint, and learner text before reporting its path and
 format. If writing is unavailable, return the completed structured workbook in
 chat and say it was not persisted. Resume from the learner's latest copy in
 that case. Browser localStorage is not a saved workbook file.
+
+Keep one small pointer file, `canonical.json`, in the paper folder. Its
+`canonical_path` names the active workbook relative to that folder,
+`supersedes` names the previous format's file (initially null), and
+`last_updated` dates the last verified workflow update. Mirror these three
+fields in the active workbook. After verifying a save, atomically publish the
+pointer. On a format change, retain the previous file and record its SHA-256
+at handoff in the pointer as `superseded_sha256`. Before reusing an existing
+destination, check it for edits using the same conflict rule as on resume.
+
+On resume, open `canonical_path` from the manifest, regardless of extension or
+mtime. Read learner edits in that file even if its timestamp field is stale.
+Check the superseded file against its recorded digest. If it changed, compare
+the notes and state in both copies. Preserve both files and record a conflict
+in the manifest with both paths until merged. Tell the learner about the
+divergence, merge independent edits, and ask which version to use for
+incompatible changes. Clear the conflict only after verifying the merged
+workbook and recording the new digest of the retained superseded copy.
+If the pointer is missing or broken, adopt a sole matching workbook. With
+multiple candidates, use the same conflict procedure before selecting one.
 
 PDF is a final export after Stage 3. Create DOCX only when explicitly requested.
 Keep the editable workbook as the source for later updates.

@@ -11,7 +11,9 @@
 - Completed checkpoint IDs:
 - Open questions and source gaps:
 - Stage 3 status: awaiting completion or explicit full-review request
-- Last updated (date/time with zone):
+- `canonical_path` (active file relative to the paper folder):
+- `supersedes` (previous file, or null):
+- `last_updated` (date/time with zone of verified workflow update):
 
 Record your own interpretation before AI synthesis. Keep unanswered fields
 marked “Unanswered”; unresolved questions remain visible after corrections.

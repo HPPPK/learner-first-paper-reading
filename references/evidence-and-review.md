@@ -67,6 +67,10 @@ a disqualifying flaw. Ask what question the comparison can fairly answer.
 
 ## Gate paper-specific reviewer criticism
 
+This comprehension gate applies during guided reading before Stage 3.
+Once the learner declares reading complete or requests the full workbook review,
+follow the direct-report procedure below, including when teach-back is absent.
+
 In guided mode, enter reviewer-style critique only after the learner can accurately
 reconstruct the research question, method, decisive evidence, and valid scope.
 Use their actual teach-back, one consequential question at a time; one correct
