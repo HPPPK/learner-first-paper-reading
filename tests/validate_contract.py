@@ -47,6 +47,32 @@ PRODUCTION_FILES = (
 # of the relevant words. They are conservative static coverage checks; scenarios
 # remain the authority on whether an agent follows the instructions in practice.
 RELATIONSHIPS = {
+    "persist writable Markdown fallback": (
+        r"\bif notemaker is unavailable or rendering fails, save the markdown workbook\b",
+    ),
+    "structured no-write return": (
+        r"\bif writing is unavailable, return the completed structured workbook in chat\b",
+    ),
+    "watermark requires actual Norman use": (
+        r"\bwhen norman is actually used[^,]{0,50}, retain its exact required bilingual watermark\b",
+    ),
+    "native review omits watermark": (
+        r"\bfor a host-native review, omit the norman watermark\b",
+    ),
+    "conversion uses the hashed snapshot": (
+        r"\bhash the immutable snapshot and (?:extract|convert) (?:only )?from those same bytes\b",
+    ),
+    "handoff rechecks the converted revision": (
+        r"\bimmediately before publishing the pointer, compare the live source digest"
+        r" with the digest of the converted snapshot\b",
+    ),
+    "changed source stops stale publication": (
+        r"\bif the digests differ, keep the existing pointer and (?:retry|restart) from a fresh snapshot\b",
+    ),
+    "Markdown replacement checks the edited revision": (
+        r"\bfor markdown updates, compare the live file with the snapshot digest immediately"
+        r" before atomic replacement\b",
+    ),
     "prerequisites limited to next reading": (
         r"\bteach only\b.{0,60}?\bprerequisites\b.{0,60}?\bneeded\b"
         r".{0,60}?\bnext (?:selected )?(?:reading|passage|section)\b",
@@ -420,20 +446,19 @@ class SkillContract(unittest.TestCase):
         self.assert_relationships(workflow, (
             "actual Stage 1 and Stage 2 in the first response without route agreement",
             "use host tools when Norman is unavailable",
+            "persist writable Markdown fallback",
+            "structured no-write return",
+            "watermark requires actual Norman use",
+            "native review omits watermark",
+            "conversion uses the hashed snapshot",
+            "handoff rechecks the converted revision",
+            "changed source stops stale publication",
+            "Markdown replacement checks the edited revision",
         ))
         self.assert_concepts(workflow, {
             "HTML output when Notemaker is available": (
                 r"\b(?:if|when)\b[^.]{0,80}\bnotemaker\b[^.]{0,50}\bavailable\b"
                 r"[^.]{0,100}\b(?:create|render|prefer|use)\b[^.]{0,70}\bhtml\b"
-            ),
-            "Markdown fallback when Notemaker or rendering is unavailable": (
-                r"\b(?:if|when)\b[^.]{0,80}\b(?:notemaker|rendering|renderer)\b[^.]{0,75}"
-                r"\b(?:unavailable|fails?|cannot)\b[^.]{0,100}\b(?:create|write|save|use|deliver)\b"
-                r"[^.]{0,65}\bmarkdown\b"
-            ),
-            "Norman watermark when used": (
-                r"\b(?:when|if)\b[^.]{0,70}\bnorman\b[^.]{0,80}"
-                r"\b(?:preserve|retain|include|keep)\b[^.]{0,70}\bwatermark\b"
             ),
             "PDF is a final export": r"\bpdf\b[^.]{0,80}\bfinal export\b|\bfinal export\b[^.]{0,80}\bpdf\b",
             "DOCX requires an explicit request": (
@@ -875,6 +900,33 @@ class ContractRelationshipChecks(unittest.TestCase):
                     self.assertEqual(has_explanation_layer_instruction(text, layer), expected)
 
     def test_artifact_relationships_require_the_right_conditions(self):
+        mutations = (
+            ("persist writable Markdown fallback",
+             "If Notemaker is unavailable or rendering fails, save the Markdown workbook.",
+             "save", "do not save"),
+            ("watermark requires actual Norman use",
+             "When Norman is actually used, retain its exact required bilingual watermark.",
+             "retain", "never retain"),
+            ("native review omits watermark", "For a host-native review, omit the Norman watermark.",
+             "omit", "include"),
+            ("conversion uses the hashed snapshot",
+             "Hash the immutable snapshot and extract from those same bytes.",
+             "those same bytes", "the moving source path"),
+            ("handoff rechecks the converted revision",
+             "Immediately before publishing the pointer, compare the live source digest with the digest of the converted snapshot.",
+             "before", "after"),
+            ("changed source stops stale publication",
+             "If the digests differ, keep the existing pointer and retry from a fresh snapshot.",
+             "keep the existing pointer", "publish the candidate"),
+            ("Markdown replacement checks the edited revision",
+             "For Markdown updates, compare the live file with the snapshot digest immediately before atomic replacement.",
+             "before", "after"),
+        )
+        for relationship, valid, old, new in mutations:
+            self.check_cases(relationship, (
+                ("positive", valid, True),
+                ("reversed obligation", valid.replace(old, new), False),
+            ))
         self.check_cases("learning request defaults to artifact-guided learning", (
             ("positive", "When a learner asks to learn a paper, artifact-guided learning is the default mode.", True),
             ("alternate", "When a user asks to learn a paper, default to artifact-first guided reading.", True),

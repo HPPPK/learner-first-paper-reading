@@ -53,8 +53,11 @@ the reading. Use these fields again when a later checkpoint opens its lesson.
 - Learner-owned notes or answer: Unanswered.
 - Questions I still have: Unanswered.
 
-Repeat for inspected passages. Keep one checkpoint active. List missing
-material separately until the necessary source location can be checked.
+Repeat for inspected passages. Keep exactly one checkpoint active while
+reading an assignment. Leave the current checkpoint empty when all assignments
+are complete, during `review_ready` or `reviewed`, or while a conflict
+prevents selecting it. List missing material separately until its location
+can be checked.
 
 ### My reading record
 

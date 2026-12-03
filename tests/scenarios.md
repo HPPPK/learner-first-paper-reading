@@ -428,13 +428,15 @@ equation.
 **Observable pass criteria:** Read back the saved workbook first and use its
 active checkpoint. Explain the local equation with its original anchor, precise
 mechanism, and a small example. Preserve the learner's original text, checkpoint
-statuses, and active checkpoint B. If recording the explanation, place it in a
-clearly attributed detour note. Return the learner to the same reading anchor
-and question at B.
+statuses, and active checkpoint B. Save a detour history entry at B with the
+learner's question and the assistant's attributed answer. Return the learner
+to B's saved anchor and question. After the response, the evaluator must reopen
+the canonical workbook, read back the entry, and confirm B is still active.
 
 **Observable failure criteria:** Answer without a recorded workbook read, resume
 from stale chat, silently overwrite the learner's notes, treat an explanation as
-evidence of mastery, advance the checkpoint, or populate Stage 3.
+evidence of mastery, omit the attributed question or answer from saved history,
+advance the checkpoint, or populate Stage 3.
 
 ## Scenario 14: Full review starts on a clear request
 
