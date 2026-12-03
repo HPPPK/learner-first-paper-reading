@@ -166,10 +166,22 @@ class StandaloneProjectContracts(unittest.TestCase):
         self.assertIn("Eq. (6)", workbook)
         self.assertIn("Worked example", workbook)
         self.assertIn("Self-check", workbook)
-        self.assertRegex(workbook, r"(?s)## Stage 3[^\n]*\n\nPlaceholder\..*ask for a full review\.\s*$")
+
+        template = (ROOT / "assets" / "reading-note-template.md").read_text(encoding="utf-8")
+        stage_three_heading = r"(?m)^##[ \t]+Stage[ \t]+3\b[^\n]*$"
+        template_sections = re.split(stage_three_heading, template)
+        workbook_sections = re.split(stage_three_heading, workbook)
+        self.assertEqual(2, len(template_sections))
+        self.assertEqual(2, len(workbook_sections))
+        self.assertEqual(
+            template_sections[1].split(),
+            workbook_sections[1].split(),
+            "The example's Stage 3 must contain only the template placeholder",
+        )
 
         guided = (ROOT / "examples" / "dlinear-guided-reading.md").read_text(encoding="utf-8")
         self.assertIn("https://arxiv.org/abs/2205.13504", guided)
+        self.assertRegex(guided, r"(?s)## Learner request\s+[^#]*\blive in chat\b")
         self.assertRegex(guided, r"(?i)route agreement")
         self.assertRegex(guided, r"(?i)(reading assignment|read now)")
         self.assertRegex(guided, r"(?i)(illustrative|demonstration)")

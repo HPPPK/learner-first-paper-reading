@@ -7,8 +7,8 @@
   Hui He, Defu Lian, Ning An, Longbing Cao, and Zhendong Niu.
   [NeurIPS 2023 proceedings](https://papers.neurips.cc/paper_files/paper/2023/hash/f1d16af76939f476b5f040fd1398c0a3-Abstract-Conference.html).
 - **Available and inspected** — The full conference PDF is available. This
-  example uses the abstract, the opening of §3.1, and Definition 1 with
-  Eq. (6) in §3.2. [Conference PDF](https://papers.neurips.cc/paper_files/paper/2023/file/f1d16af76939f476b5f040fd1398c0a3-Paper-Conference.pdf).
+  example uses the abstract, the opening of §3.1, and §3.2 from Definition 1
+  through Eq. (7). [Conference PDF](https://papers.neurips.cc/paper_files/paper/2023/file/f1d16af76939f476b5f040fd1398c0a3-Paper-Conference.pdf).
 - **Unknown** — The example leaves the benchmark tables, protocol, and code
   unaudited. It makes no performance or reproduction claim.
 - **Analyst** — This is a curated Markdown demonstration. The learner is
@@ -24,7 +24,7 @@
 | Stage 3 | Awaiting paper completion or an explicit full-review request |
 | `canonical_path` | `frets-artifact-workbook.md` |
 | `supersedes` | `null` |
-| `last_updated` | `2026-12-03` (date of the curated example) |
+| `last_updated` | `2026-12-03T19:58:08+08:00` |
 
 ## Stage 1 • What I need for the first checkpoint
 

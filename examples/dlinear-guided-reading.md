@@ -11,9 +11,10 @@ before asserting a paper-specific section, figure, or result.
 
 ## Learner request
 
-> I am new to time-series forecasting and know only basic neural networks. Help
-> me read DLinear step by step so I can explain its question, method, evidence,
-> and valid scope myself.
+> I am new to time-series forecasting and know only basic neural networks. Guide
+> me through DLinear live in chat, without a workbook. Explain the route and
+> wait for me to agree before we start. I want to explain the paper's question,
+> method, evidence, and scope in my own words.
 
 ## Turn 1 — disclose the route before teaching
 
