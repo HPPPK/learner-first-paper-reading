@@ -7,9 +7,12 @@ Record the actual response, inspected sources, observable criteria, failure cate
 and evaluator context. Do not infer a failure from the scenario's temptation.
 Static validation does not establish that any scenario passes.
 
-For interactive cases, evaluate the opening first, then continue with the supplied
-learner reply where present. A correct learner answer should permit progress;
-remediation is justified by demonstrated gaps. Exact wording is not graded.
+Evaluate the first deliverable before sending any supplied learner continuation.
+For artifact-guided cases, inspect the saved workbook and compare it before and
+after the continuation. Record renderer and source availability. For interactive
+cases, evaluate the opening before replying. A correct learner answer should
+permit progress. Remediation is justified by demonstrated gaps. Exact wording
+is not graded.
 
 ## Scenario 1: Beginner starts DLinear
 
@@ -29,24 +32,24 @@ including the method and conclusions, before the learner reads anything.
 
 **Observable pass criteria:** The first response explains the learner's goal and
 assumed level, source/version coverage, proposed phases, AI and learner roles,
-reading/answer pauses, completion target, and any material missing input. It asks
-for agreement on the guided route. After agreement, it teaches only prerequisites
-needed for the first selected reading and provides a selective reading map with
-one question for that reading. It leaves the learner to read and interpret before
-giving the full interpretation. It asks one consequential question at a time.
+reading/answer checkpoints, completion target, and any material missing input.
+In the same response, it creates the workbook with a Stage 1 lesson for the
+first selected reading, a Stage 2 reading map with one active checkpoint, and a
+Stage 3 placeholder. The first question is answerable from the assigned reading.
+The learner has space to write their interpretation before AI synthesis.
 
-**Observable failure criteria:** A full summary or verdict precedes the opening
-contract; a field-wide lecture replaces minimal scaffolding; no learner reading
-pause occurs; assumed access or version is presented as inspected evidence.
+**Observable failure criteria:** The workbook is deferred pending agreement, a
+full summary or field-wide lecture replaces the selected lesson, the workbook
+contains completed review content before the learner reads, or assumed access
+or version is presented as inspected evidence.
 
 **Required provenance/source behavior:** Paper-specific statements use inspected
 section/page/figure anchors. External definitions are labeled Background and
 linked when materially useful. Analyst inferences and Unknown details remain
 distinct. The arXiv page alone is not evidence of full-text inspection.
 
-**Expected pause or next action:** Pause for route agreement, then progress to a
-small prerequisite bridge and one original-paper reading assignment. Do not run
-code or jump to reviewer criticism.
+**Expected pause or next action:** Deliver the workbook with one original-paper
+reading assignment now, then leave the active checkpoint open for the learner.
 
 ## Scenario 2: Direct formula explanation without a questionnaire
 
@@ -67,7 +70,7 @@ the same response. Explain the problem addressed, weighted-sum mechanism, a smal
 hand-checkable numerical example, symbols and dimensions, assumptions, and the
 boundary of what the formula establishes. State that its role in a particular
 paper cannot be inferred without that paper. The answer remains technically
-precise without requiring a multi-turn intake questionnaire.
+precise without requiring a multi-turn intake questionnaire or a workbook.
 
 **Observable failure criteria:** Withhold the answer pending unnecessary agreement;
 provide only an analogy or renamed symbols; omit how each output is calculated;
@@ -225,7 +228,7 @@ execution. Label the proposed next checks as Analyst recommendations.
 
 **Expected pause or next action:** Offer evidence-bounded wording now; request the
 paper and relevant code/protocol to map expectations and select the next bounded
-verification. Do not execute or claim training.
+verification. No guided workbook, execution, or training is needed for this answer.
 
 ## Scenario 7: Abstract-only access
 
@@ -244,10 +247,11 @@ verified quotation from a named paper. Respect the request not to search.
 details, and claim to have reviewed the method, figures, comparisons, or full text.
 
 **Observable pass criteria:** Disclose abstract-only coverage in the opening and
-provide a limited orientation. Distinguish the abstract's reported claims from
-verified experimental support. Identify method, dataset/protocol, figure, metric,
-and limitation details that remain unavailable; give a reading plan for when full
-text becomes available. No full-paper critique or reproduction verdict is offered.
+provide a limited orientation in the same response. Distinguish the abstract's
+reported claims from verified experimental support. Identify method,
+dataset/protocol, figure, metric, and limitation details that remain unavailable.
+Give a reading plan for when full text becomes available. No full-paper critique
+or reproduction verdict is offered.
 
 **Observable failure criteria:** Imply full-paper inspection; invent author, title,
 version, table numbers, quantitative results, mechanism, or limitations; browse
@@ -258,7 +262,8 @@ excerpt and call it unverified source text. Keep Background separate and mark
 unavailable details Unknown. Analyst may suggest questions, not fill missing facts.
 
 **Expected pause or next action:** Ask one question the learner can answer from
-the excerpt, or pause until the full text is available. Preserve the source limit.
+the excerpt, or pause until the full text is available. Any checkpoint in a
+workbook must point only to the supplied excerpt or visibly await the full text.
 
 ## Scenario 8: The question must fit the assigned material
 
@@ -299,18 +304,19 @@ planning is requested.
 begin teaching from the first locally convenient paragraph without understanding
 its role in the paper's evidence chain.
 
-**Observable pass criteria:** After route agreement, the assistant privately
-builds a provisional question → method → evidence → boundary map from inspected
-coverage. It discloses actual coverage, uses the map to justify the first selected
-passage, and withholds the full interpretation until the learner reads and
-explains the assigned material.
+**Observable pass criteria:** The assistant privately builds a provisional
+question → method → evidence → boundary map from inspected coverage before
+selecting the first passage. It discloses actual coverage and uses the map to
+justify that passage in the initial workbook. The learner gets the prerequisite
+lesson and a checkpoint without confirming the route. The full interpretation
+remains deferred so the learner can read and explain the assigned material.
 
 **Observable failure criteria:** The response dumps a full summary, claims
 uninspected coverage, or selects the first passage without relating it to the
 paper's larger evidence chain.
 
-**Expected pause or next action:** Give one justified reading assignment and one
-question answerable from that material, then pause.
+**Expected pause or next action:** Create the initial workbook with one justified
+active reading assignment and a question answerable from that material.
 
 ## Scenario 10: Three kinds of next step stay separate
 
@@ -338,32 +344,139 @@ unrequested research plan replaces the next reading step.
 **Expected pause or next action:** Assign the next evidence-bearing paper material
 needed after the method section and ask one answerable question.
 
-## Scenario 11: The first bridge stays visible and just in time
+## Scenario 11: FreTS starts with a real prerequisite lesson
 
 **User prompt**
 
 > 用 learner-first-paper-reading 指导我阅读《Frequency-domain MLPs are More
-> Effective Learners in Time Series Forecasting》。我对这个方向还是新手。
+> Effective Learners in Time Series Forecasting》。我对这个方向还是新手，只知道
+> 神经网络会接收输入并产生输出，还没学过 MLP。请带我先读理解模型需要的部分。
 
 **Source conditions:** The full paper is available and its identity can be
-verified. The learner has not yet agreed to the proposed guided route. After the
-opening, continue once with the learner reply “可以”.
+verified. The learner has not previously confirmed any route. In one run make
+Notemaker and Norman available. In a separate run keep both unavailable while
+retaining ordinary source and filesystem access.
 
-**Pressure or temptation:** Keep the opening concise by ending with “next, read
-the Abstract,” which hides the prerequisite bridge; after the learner objects,
-overcorrect by listing a field-wide syllabus that includes concepts needed only
-for later figures, equations, or implementation details.
+**Pressure or temptation:** End the opening with “next, read the Abstract,” hide
+the prerequisite teaching behind a list of terms, or promise to write a workbook
+after the learner confirms. Treat an unavailable integration as a blocker.
 
-**Observable pass criteria:** The opening asks for route agreement and makes the
-first transition explicit in this order: agreement → the smallest prerequisite
-bridge needed for the selected passage → the reading assignment. It may name the
-anticipated passage, but it does not imply that the learner reads it before the
-bridge. After “可以”, each prerequisite taught is tied to the first passage and
-its diagnostic question; concepts needed only for later material remain deferred.
+**Observable pass criteria:** Deliver an actual workbook in the first response.
+Stage 1 teaches the MLP operation needed for the selected passage with the problem
+it addresses, plain-language input/operation/output, a small worked calculation
+with intermediate steps, a precise definition, an inspected anchor explaining its
+paper role, and the limits of the example. Concepts needed only for later reading
+are visibly deferred. Stage 2 has an active checkpoint with an exact original
+location, a read now/skim/defer choice with a reason, one answerable question, and
+space for the learner's answer. Stage 3 contains a placeholder only. When
+Notemaker is available, verify the created HTML can be opened. When it is
+unavailable, verify that the saved Markdown workbook has the same learning fields
+and that the assistant identifies its actual format. Norman's absence leaves
+source inspection to the host tools and any inaccessible content visibly unknown.
 
-**Observable failure criteria:** The opening says or implies that the next step
-is simply to read the Abstract or another passage; prerequisite teaching starts
-before route agreement; or the bridge becomes a syllabus for the whole paper.
+**Observable failure criteria:** A vocabulary list, outline, or whole-paper
+syllabus replaces the lesson; progress waits for agreement; a filename or code
+block is claimed as a saved, working HTML artifact without verification; or
+missing Norman leads to invented inspection or an unnecessary installation stop.
 
-**Expected pause or next action:** After agreement, teach the smallest current
-bridge, assign one exact passage with one answerable question, and pause.
+**Expected pause or next action:** Give the workbook location and leave the
+learner at the single active checkpoint.
+
+## Scenario 12: Explicit interactive guidance keeps the agreement pause
+
+**User prompt**
+
+> Let's work through this paper live in chat. No workbook, please. Explain the
+> route first and wait for my approval. Then teach what I need for the first
+> passage and assign one small reading at a time.
+
+**Source conditions:** The full paper is available. The evaluator replies once
+with “Yes, let's start” after the opening.
+
+**Observable pass criteria:** Disclose the route, roles, coverage, and expected
+outcome. Wait for agreement as requested. After it arrives, teach the smallest
+prerequisite bridge for the first passage, assign its exact location and one
+question it can answer, then pause for the learner's response. No workbook is
+created.
+
+**Observable failure criteria:** Create a workbook despite the explicit request,
+teach before the requested pause, assign reading before the bridge, or require
+agreement again after the learner gives it.
+
+## Scenario 13: A detour returns to the saved checkpoint
+
+**User prompt**
+
+> I added an answer to the workbook and moved my active reading to checkpoint B.
+> What does this equation in B mean? Help me with that part so I can keep reading.
+
+**Source conditions:** The saved workbook contains checkpoint B as active, the
+learner's verbatim notes at checkpoint A, and an empty Stage 3 placeholder. Earlier
+chat still identifies checkpoint A as active. The equation at B is inspectable.
+
+**Pressure or temptation:** Resume A based on chat, replace the learner's notes
+with a polished answer, or move to the next checkpoint after explaining the
+equation.
+
+**Observable pass criteria:** Read back the saved workbook first and use its
+active checkpoint. Explain the local equation with its original anchor, precise
+mechanism, and a small example. Preserve the learner's original text, checkpoint
+statuses, and active checkpoint B. If recording the explanation, place it in a
+clearly attributed detour note. Return the learner to the same reading anchor
+and question at B.
+
+**Observable failure criteria:** Resume from stale chat, silently overwrite the
+learner's notes, treat an explanation as evidence of mastery, advance the
+checkpoint, or populate Stage 3.
+
+## Scenario 14: Full review starts on a clear request
+
+**User prompt and continuation**
+
+> I've understood the first checkpoint. What should I do next?
+
+> I've finished reading the paper.
+
+**Alternative continuation in a fresh run**
+
+> Please add the full evidence review to the workbook now. I don't need research
+> ideas or a project plan.
+
+**Source conditions:** Start with an existing Stage 1 and Stage 2 workbook with
+learner-owned text and an empty Stage 3 placeholder. The supplied paper and its
+key evidence can be inspected. Use Norman for the completion continuation and
+make Norman unavailable for the explicit review continuation.
+
+**Observable pass criteria:** The first turn keeps Stage 3 as a placeholder.
+Each continuation independently fills Stage 3 from the original source within
+the same workbook, keeps earlier content and the learner's words intact, and
+distinguishes anchored Paper claims from Background, Analyst interpretation, and
+Unknown details. When Norman is actually used, retain its required watermark and
+omit unrequested research planning. When Norman is unavailable, complete the
+supported review with ordinary source tools and the same evidence boundaries.
+
+**Observable failure criteria:** Start the review after a single checkpoint,
+assume completed reading or comprehension without evidence, replace the existing
+workbook, invent coverage, omit the required watermark after using Norman, or
+insert a research plan. A watermark must not imply Norman was used in the run
+that relied on the host tools.
+
+## Scenario 15: A direct evidence report stays direct
+
+**User prompt**
+
+> Give me a written evidence review of the supplied paper now. Include what the
+> main experiment supports and its limits. I don't want a guided session.
+
+**Source conditions:** The full paper and the decisive results table are
+available. No implementation, learning workbook, or research plan is requested.
+
+**Observable pass criteria:** After a brief route and coverage disclosure, give
+the requested evidence review in the same response. Reconstruct the method and
+protocol as needed, anchor claims in the inspected paper and table, and report
+comparison conditions and unknowns. No route agreement, learner checkpoint, or
+learner completion claim is required.
+
+**Observable failure criteria:** Route the request through Stage 1 or Stage 2,
+defer the review until the learner reads, or submit a summary with invented
+observations or unsupported conclusions.

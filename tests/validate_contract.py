@@ -12,6 +12,7 @@ from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
+ARTIFACT_WORKFLOW = "references/artifact-guided-workflow.md"
 REFERENCES = (
     "references/guided-reading-workflow.md",
     "references/explanation-standard.md",
@@ -19,6 +20,7 @@ REFERENCES = (
     "references/figures-and-equations.md",
     "references/reproduction-levels.md",
     "references/source-quality.md",
+    ARTIFACT_WORKFLOW,
 )
 PRODUCTION_FILES = (
     "SKILL.md",
@@ -59,9 +61,11 @@ RELATIONSHIPS = {
         r".{0,300}?\bofficial code\b.{0,300}?\btextbooks?\b"
         r".{0,300}?\buniversity\b.{0,100}?\bover\b.{0,60}?\bblogs?\b",
     ),
-    "learning request defaults to guided learning": (
+    "learning request defaults to artifact-guided learning": (
         r"\bwhen\b.{0,40}?\b(?:learner|user)\b.{0,40}?\basks? to learn\b"
-        r".{0,100}?\bguided learning\b.{0,40}?\b(?:is|as) the default\b",
+        r".{0,100}?\bartifact[- ](?:guided|first)\b.{0,40}?\b(?:is|as) the default\b",
+        r"\bwhen\b.{0,40}?\b(?:learner|user)\b.{0,40}?\basks? to learn\b"
+        r".{0,100}?\bdefault to artifact[- ](?:guided|first)\b",
     ),
     "focused explanations receive a direct response": (
         r"\b(?:focused|direct) explanations?\b.{0,100}?"
@@ -257,7 +261,7 @@ def task4_contract_errors(text, contract):
             "alignment before training": r"before training, check.{0,100}paper.{0,100}code.{0,100}data.{0,100}protocol",
         },
         "note": {
-            "learner ownership": r"learner-owned.{0,160}optional",
+            "learner ownership": r"\bpreserve\b.{0,120}\b(?:initial|learner(?:-owned|'s|-authored))\b.{0,50}\b(?:reasoning|notes|edits|answers)\b",
             "learner before AI": r"record your own interpretation before.{0,70}ai synthesis",
             "unanswered remains": r"keep unanswered fields.{0,80}unanswered.{0,100}unresolved questions.{0,100}remain",
             "claims anchored": r"claim.{0,80}anchor.{0,100}evidence.{0,100}observation.{0,100}boundary.{0,100}unknown",
@@ -301,6 +305,12 @@ class SkillContract(unittest.TestCase):
         self.assertTrue(path.is_file(), "Entrypoint routing requires SKILL.md")
         return path.read_text(encoding="utf-8")
 
+    def artifact_workflow(self):
+        path = ROOT / ARTIFACT_WORKFLOW
+        if not path.is_file():
+            return ""  # The required-file check reports the missing production reference.
+        return " ".join(re.sub(r"[*_`]", "", path.read_text(encoding="utf-8").lower()).split())
+
     def read(self, relative):
         path = ROOT / relative
         if not path.is_file():
@@ -310,7 +320,7 @@ class SkillContract(unittest.TestCase):
     def assert_concepts(self, text, concepts):
         for label, pattern in concepts.items():
             with self.subTest(concept=label):
-                self.assertRegex(text.lower(), pattern, f"Missing contract concept: {label}")
+                self.assertIsNotNone(re.search(pattern, text.lower()), f"Missing contract concept: {label}")
 
     def test_required_files_exist_and_are_nonempty(self):
         for relative in (*PRODUCTION_FILES, "tests/scenarios.md"):
@@ -329,7 +339,7 @@ class SkillContract(unittest.TestCase):
         self.assertIsNotNone(description, "Frontmatter needs a description")
         self.assertTrue(description.startswith("Use when"), "Description must begin with 'Use when'")
 
-    def test_all_six_reference_routes_resolve_inside_skill(self):
+    def test_all_reference_routes_resolve_inside_skill(self):
         skill = self.read("SKILL.md")
         links = re.findall(r"\[[^\]]+\]\(([^\s)]+)(?:\s+\"[^\"]*\")?\)", skill)
         routes = set()
@@ -357,17 +367,52 @@ class SkillContract(unittest.TestCase):
             "Implicit invocation must remain enabled (omitting the policy is allowed)",
         )
 
-    def test_learning_requests_default_to_the_linked_guided_workflow(self):
+    def test_learning_requests_default_to_the_linked_artifact_workflow(self):
         skill = self.entrypoint()
-        self.assertTrue(
-            has_positive_relationship(skill, "learning request defaults to guided learning"),
-            "An explicit request to learn must default to guided learning",
-        )
-        self.assertRegex(
-            skill.lower(),
-            r"guided learning[^\n]*\[[^\]]+\]\(references/guided-reading-workflow\.md\)",
-            "The guided learning route must point to its workflow",
-        )
+        with self.subTest(contract="learning request defaults to artifact-guided learning"):
+            self.assertTrue(
+                has_positive_relationship(skill, "learning request defaults to artifact-guided learning"),
+                "A request to learn a paper must default to artifact-guided learning",
+            )
+        self.assert_concepts(skill, {
+            "default route links its artifact workflow": (
+                rf"artifact[- ](?:guided|first)[^\n]*\]\({re.escape(ARTIFACT_WORKFLOW)}\)"
+            ),
+            "explicit chat-guided route links the interactive workflow": (
+                r"(?:interactive|chat[- ]only)[^\n]*\]\(references/guided-reading-workflow\.md\)"
+            ),
+        })
+        self.assert_concepts(self.artifact_workflow(), {
+            "actual Stage 1 and Stage 2 in the first response without route agreement": (
+                r"(?:first|initial) (?:user-facing )?(?:response|turn)\b[^.]{0,200}"
+                r"\b(?:create|build|deliver)\b[^.]{0,120}\bstage 1\b[^.]{0,80}\bstage 2\b"
+                r"[^.]{0,100}\bwithout\b[^.]{0,50}\bagreement\b"
+                r"|\b(?:create|build|deliver)\b[^.]{0,120}\bstage 1\b[^.]{0,80}\bstage 2\b"
+                r"[^.]{0,100}\b(?:first|initial) (?:user-facing )?(?:response|turn)\b"
+                r"[^.]{0,120}\bwithout\b[^.]{0,50}\bagreement\b"
+            ),
+            "HTML output when Notemaker is available": (
+                r"\b(?:if|when)\b[^.]{0,80}\bnotemaker\b[^.]{0,50}\bavailable\b"
+                r"[^.]{0,100}\b(?:create|render|prefer|use)\b[^.]{0,70}\bhtml\b"
+            ),
+            "Markdown fallback when Notemaker or rendering is unavailable": (
+                r"\b(?:if|when)\b[^.]{0,80}\b(?:notemaker|rendering|renderer)\b[^.]{0,75}"
+                r"\b(?:unavailable|fails?|cannot)\b[^.]{0,100}\b(?:create|write|save|use|deliver)\b"
+                r"[^.]{0,65}\bmarkdown\b"
+            ),
+            "use host tools when Norman is unavailable": (
+                r"\b(?:if|when|without)\b[^.]{0,80}\bnorman\b[^.]{0,80}"
+                r"\b(?:use|fall back to|continue with)\b[^.]{0,70}\b(?:host|pdf|browser)\b"
+            ),
+            "Norman watermark when used": (
+                r"\b(?:when|if)\b[^.]{0,70}\bnorman\b[^.]{0,80}"
+                r"\b(?:preserve|retain|include|keep)\b[^.]{0,70}\bwatermark\b"
+            ),
+            "PDF is a final export": r"\bpdf\b[^.]{0,80}\bfinal export\b|\bfinal export\b[^.]{0,80}\bpdf\b",
+            "DOCX requires an explicit request": (
+                r"\bdocx\b[^.]{0,60}\b(?:opt[- ]in|(?:when|if)\b[^.]{0,60}\brequest\w*)\b"
+            ),
+        })
 
     def test_focused_explanations_do_not_get_a_fake_pause(self):
         self.assertTrue(
@@ -388,7 +433,7 @@ class SkillContract(unittest.TestCase):
         )
 
     def test_opening_contract_is_in_routed_workflow(self):
-        routed = self.read("SKILL.md") + "\n" + self.read(REFERENCES[0])
+        routed = self.read("references/guided-reading-workflow.md")
         for relationship in (
             "opening before substantive analysis",
             "guided route agreement before proceeding",
@@ -410,7 +455,7 @@ class SkillContract(unittest.TestCase):
             "completion target": r"artifact|outcome|completion target|end of (?:the )?session",
             "missing source or decision": r"missing|unavailable|unresolved decision",
         })
-        self.assertIn("## Scenario 11:", self.read("tests/scenarios.md"))
+        self.assertIn("## Scenario 12: Explicit interactive guidance", self.read("tests/scenarios.md"))
 
     def test_guided_route_builds_a_private_paper_map_before_the_first_assignment(self):
         guided = self.read("references/guided-reading-workflow.md")
@@ -438,6 +483,29 @@ class SkillContract(unittest.TestCase):
         )
         scenarios = self.read("tests/scenarios.md")
         self.assertIn("## Scenario 8:", scenarios)
+        self.assert_concepts(self.artifact_workflow(), {
+            "each checkpoint question is answerable from its exact assignment": (
+                r"\beach\b[^.]{0,70}\bcheckpoint\b[^.]{0,180}\bquestion\b"
+                r"[^.]{0,90}\banswerable\b[^.]{0,110}\b(?:assigned|selected|exact)\b"
+            ),
+            "artifact is canonical state": (
+                r"\b(?:artifact|workbook)\b[^.]{0,65}"
+                r"\b(?:canonical (?:session |reading )?state|source of truth)\b"
+            ),
+            "read the saved artifact before updates": (
+                r"\b(?:read|inspect|reopen|extract)\b[^.]{0,110}\b(?:artifact|workbook)\b"
+                r"[^.]{0,100}\bbefore\b[^.]{0,60}\b(?:updat|edit|resum)\w*"
+            ),
+            "preserve learner-owned notes during updates": (
+                r"\b(?:preserve|retain|keep)\b[^.]{0,90}\blearner(?:-owned|'s|-authored)\b"
+                r"[^.]{0,70}\b(?:notes|answers|edits|reasoning)\b"
+            ),
+            "after a detour return to the same checkpoint without advancing": (
+                r"\b(?:after|during|for)\b[^.]{0,65}\bdetour\b[^.]{0,120}"
+                r"\b(?:return|resume)\b[^.]{0,70}\bsame checkpoint\b[^.]{0,100}"
+                r"\b(?:without advancing|unchanged)\b"
+            ),
+        })
 
     def test_future_work_research_ideas_and_learning_steps_stay_separate(self):
         guided = " ".join(self.read("references/guided-reading-workflow.md").lower().split())
@@ -455,6 +523,18 @@ class SkillContract(unittest.TestCase):
         )
         scenarios = self.read("tests/scenarios.md")
         self.assertIn("## Scenario 10:", scenarios)
+        self.assert_concepts(self.artifact_workflow(), {
+            "Stage 3 stays a placeholder until explicit completion or review": (
+                r"\bstage 3\b[^.]{0,80}\bplaceholder\b[^.]{0,90}\buntil\b[^.]{0,70}"
+                r"\b(?:learner|user)\b[^.]{0,45}\bexplicitly\b[^.]{0,90}"
+                r"\b(?:finish\w*|complete\w*)\b[^.]{0,45}\breading\b[^.]{0,60}\bor\b"
+                r"[^.]{0,60}\b(?:request\w*|asks? for)\b[^.]{0,45}\bfull review\b"
+            ),
+            "Norman review suppresses research planning unless requested": (
+                r"\bnorman\b[^.]{0,100}\b(?:omit|suppress|disable|do not (?:include|generate))\b"
+                r"[^.]{0,70}\bresearch plan\w*\b[^.]{0,80}\bunless\b[^.]{0,70}\brequest\w*\b"
+            ),
+        })
 
     def test_four_voices_and_comprehension_gate_are_routed(self):
         evidence = self.read("references/evidence-and-review.md")
@@ -545,6 +625,12 @@ class SkillContract(unittest.TestCase):
 
     def test_six_reproduction_levels_are_routed(self):
         reproduction = self.read("references/reproduction-levels.md")
+        self.assert_concepts(self.entrypoint(), {
+            "implementation and reproduction retain their own route": (
+                r"\|\s*implementation/reproduction\s*\|[^\n]*\breproduction reference\b"
+                r"|\|[^|\n]*\breproduction\b[^|\n]*\|[^\n]*\]\(references/reproduction-levels\.md\)"
+            ),
+        })
         self.assert_concepts(reproduction, {
             "conceptual understanding": r"conceptual understanding",
             "paper-to-code mapping": r"paper[- ]to[- ]code mapping",
@@ -754,10 +840,12 @@ class ContractRelationshipChecks(unittest.TestCase):
                     self.assertEqual(has_explanation_layer_instruction(text, layer), expected)
 
     def test_learning_default_requires_the_learning_condition(self):
-        self.check_cases("learning request defaults to guided learning", (
-            ("positive", "When a learner asks to learn a paper, guided learning is the default mode.", True),
-            ("unconditional", "Guided learning is the default mode for every request.", False),
-            ("negated", "When a learner asks to learn, guided learning is not the default mode.", False),
+        self.check_cases("learning request defaults to artifact-guided learning", (
+            ("positive", "When a learner asks to learn a paper, artifact-guided learning is the default mode.", True),
+            ("alternate", "When a user asks to learn a paper, default to artifact-first guided reading.", True),
+            ("unconditional", "Artifact-guided learning is the default mode for every request.", False),
+            ("negated", "When a learner asks to learn, artifact-guided learning is not the default mode.", False),
+            ("interactive default", "When a learner asks to learn, interactive guided learning is the default mode.", False),
         ))
 
     def test_direct_route_requires_answering_without_a_pause(self):
@@ -858,13 +946,46 @@ class Task4ContentContracts(unittest.TestCase):
         self.assert_contract(reproduction, "reproduction")
         self.assertEqual(reproduction_state_errors(reproduction), [])
 
-    def test_optional_note_starts_with_learner_interpretation_and_keeps_unknowns(self):
+    def test_workbook_supports_three_stages_and_preserves_learner_interpretation(self):
         note = self.content("assets/reading-note-template.md")
         self.assert_contract(note, "note")
-        sections = re.findall(r"^## (.+)$", note, re.MULTILINE)
-        self.assertTrue(sections)
-        self.assertIn("my interpretation", sections[0].lower())
-        self.assertLess(note.index("## My interpretation"), note.index("## AI synthesis"))
+        parts = re.split(r"(?im)^#{1,6} +stage ([123])\b[^\n]*\n", note)
+        with self.subTest(contract="ordered stage sections"):
+            self.assertEqual(parts[1::2], ["1", "2", "3"], "The workbook needs three stages in reading order")
+
+        stages = dict(zip(parts[1::2], parts[2::2]))
+        required_fields = {
+            "1": {
+                "technical need": r"technical need|problem addressed",
+                "plain-language mechanism": r"(?:plain[- ]language|step[- ]by[- ]step) mechanism",
+                "worked example": r"worked example|hand[- ]checkable example",
+                "precise definition or operation": r"(?:precise|formal) (?:definition|operation)",
+                "connection to an inspected paper anchor": (
+                    r"(?:paper role|paper connection)[^.\n]{0,140}inspected[^.\n]{0,60}"
+                    r"(?:anchor|section|figure|equation)"
+                ),
+                "boundary": r"\b(?:boundary|limits|assumptions)\b",
+                "prerequisites needed now versus deferred": r"(?:needed now|read now|need now|must know)[\s\S]{0,500}defer",
+            },
+            "2": {
+                "checkpoint": r"\bcheckpoint\b",
+                "original source anchor": r"\b(?:source location|source anchor|original (?:paper|source) (?:location|anchor))\b",
+                "read now, skim, or defer": r"read now[^.\n]{0,80}skim[^.\n]{0,80}defer",
+                "single guiding question": r"\b(?:one|single)\b[^.\n]{0,50}\bquestion\b",
+                "learner-owned response": r"learner(?:-owned|'s|[- ]authored) (?:answer|note|interpretation|response)",
+                "status": r"\b(?:status|state)\b",
+            },
+            "3": {
+                "initial placeholder": r"\bplaceholder\b",
+            },
+        }
+        for stage, fields in required_fields.items():
+            if stage not in stages:
+                continue
+            prose = re.sub(r"[*_`]", "", stages[stage].lower())
+            for field, pattern in fields.items():
+                with self.subTest(stage=stage, field=field):
+                    self.assertRegex(prose, pattern)
 
     def test_negative_mutations_cannot_keep_headings_and_remove_relationships(self):
         cases = (
