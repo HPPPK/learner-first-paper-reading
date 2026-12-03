@@ -13,6 +13,17 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACT_WORKFLOW = "references/artifact-guided-workflow.md"
+FIRST_RESPONSE = r"\b(?:first|initial) (?:user-facing )?(?:response|turn)\b"
+CREATE_FIRST_STAGES = r"\b(?:create|build|deliver)\b[^.;]{0,120}\bstage 1\b[^.;]{0,80}\bstage 2\b"
+WITHOUT_AGREEMENT = (
+    r"\bwithout (?:a |an |the )?"
+    r"(?:(?:waiting for|asking for|requiring|obtaining) (?:the )?(?:(?:learner|user)'s )?)?"
+    r"(?:route[- ])?agreement(?: pause)?\b"
+)
+NORMAN_HOST_FALLBACK = (
+    r"\b(?:use|fall back to|continue with) (?:the )?"
+    r"(?:host(?:'s)?|(?:ordinary|standard) (?:pdf|browser|source))\b"
+)
 REFERENCES = (
     "references/guided-reading-workflow.md",
     "references/explanation-standard.md",
@@ -66,6 +77,21 @@ RELATIONSHIPS = {
         r".{0,100}?\bartifact[- ](?:guided|first)\b.{0,40}?\b(?:is|as) the default\b",
         r"\bwhen\b.{0,40}?\b(?:learner|user)\b.{0,40}?\basks? to learn\b"
         r".{0,100}?\bdefault to artifact[- ](?:guided|first)\b",
+    ),
+    "actual Stage 1 and Stage 2 in the first response without route agreement": (
+        rf"{FIRST_RESPONSE}[^.;]{{0,140}}{CREATE_FIRST_STAGES}[^.;]{{0,100}}{WITHOUT_AGREEMENT}",
+        rf"{CREATE_FIRST_STAGES}[^.;]{{0,100}}{FIRST_RESPONSE}[^.;]{{0,100}}{WITHOUT_AGREEMENT}",
+    ),
+    "artifact is canonical state": (
+        r"\b(?:artifact|workbook)\b (?:is|remains) (?:the )?"
+        r"(?:canonical (?:session |reading )?state|source of truth)\b",
+        r"\b(?:use|treat) (?:the )?(?:saved |current )?(?:artifact|workbook) as (?:the )?"
+        r"(?:canonical (?:session |reading )?state|source of truth)\b",
+    ),
+    "use host tools when Norman is unavailable": (
+        rf"\b(?:if|when) norman(?: paper reading)? is (?:unavailable|absent|missing),\s*{NORMAN_HOST_FALLBACK}",
+        rf"\bwithout norman(?: paper reading)?,\s*{NORMAN_HOST_FALLBACK}",
+        rf"{NORMAN_HOST_FALLBACK}[^.;]{{0,80}}\b(?:if|when) norman(?: paper reading)? is (?:unavailable|absent|missing)\b",
     ),
     "focused explanations receive a direct response": (
         r"\b(?:focused|direct) explanations?\b.{0,100}?"
@@ -121,7 +147,7 @@ RELATIONSHIPS = {
 
 
 def has_positive_relationship(text, relationship):
-    """Find an affirmative ordering rule within one prose instruction sentence.
+    """Find an affirmative relationship within one prose instruction sentence.
 
     Negated/optional clauses are deliberately not accepted as positive rules.
     This does not parse general natural language or prove behavioral compliance.
@@ -322,6 +348,14 @@ class SkillContract(unittest.TestCase):
             with self.subTest(concept=label):
                 self.assertIsNotNone(re.search(pattern, text.lower()), f"Missing contract concept: {label}")
 
+    def assert_relationships(self, text, relationships):
+        for relationship in relationships:
+            with self.subTest(relationship=relationship):
+                self.assertTrue(
+                    has_positive_relationship(text, relationship),
+                    f"Missing explicit positive contract: {relationship}",
+                )
+
     def test_required_files_exist_and_are_nonempty(self):
         for relative in (*PRODUCTION_FILES, "tests/scenarios.md"):
             with self.subTest(file=relative):
@@ -382,15 +416,12 @@ class SkillContract(unittest.TestCase):
                 r"(?:interactive|chat[- ]only)[^\n]*\]\(references/guided-reading-workflow\.md\)"
             ),
         })
-        self.assert_concepts(self.artifact_workflow(), {
-            "actual Stage 1 and Stage 2 in the first response without route agreement": (
-                r"(?:first|initial) (?:user-facing )?(?:response|turn)\b[^.]{0,200}"
-                r"\b(?:create|build|deliver)\b[^.]{0,120}\bstage 1\b[^.]{0,80}\bstage 2\b"
-                r"[^.]{0,100}\bwithout\b[^.]{0,50}\bagreement\b"
-                r"|\b(?:create|build|deliver)\b[^.]{0,120}\bstage 1\b[^.]{0,80}\bstage 2\b"
-                r"[^.]{0,100}\b(?:first|initial) (?:user-facing )?(?:response|turn)\b"
-                r"[^.]{0,120}\bwithout\b[^.]{0,50}\bagreement\b"
-            ),
+        workflow = self.artifact_workflow()
+        self.assert_relationships(workflow, (
+            "actual Stage 1 and Stage 2 in the first response without route agreement",
+            "use host tools when Norman is unavailable",
+        ))
+        self.assert_concepts(workflow, {
             "HTML output when Notemaker is available": (
                 r"\b(?:if|when)\b[^.]{0,80}\bnotemaker\b[^.]{0,50}\bavailable\b"
                 r"[^.]{0,100}\b(?:create|render|prefer|use)\b[^.]{0,70}\bhtml\b"
@@ -399,10 +430,6 @@ class SkillContract(unittest.TestCase):
                 r"\b(?:if|when)\b[^.]{0,80}\b(?:notemaker|rendering|renderer)\b[^.]{0,75}"
                 r"\b(?:unavailable|fails?|cannot)\b[^.]{0,100}\b(?:create|write|save|use|deliver)\b"
                 r"[^.]{0,65}\bmarkdown\b"
-            ),
-            "use host tools when Norman is unavailable": (
-                r"\b(?:if|when|without)\b[^.]{0,80}\bnorman\b[^.]{0,80}"
-                r"\b(?:use|fall back to|continue with)\b[^.]{0,70}\b(?:host|pdf|browser)\b"
             ),
             "Norman watermark when used": (
                 r"\b(?:when|if)\b[^.]{0,70}\bnorman\b[^.]{0,80}"
@@ -434,16 +461,11 @@ class SkillContract(unittest.TestCase):
 
     def test_opening_contract_is_in_routed_workflow(self):
         routed = self.read("references/guided-reading-workflow.md")
-        for relationship in (
+        self.assert_relationships(routed, (
             "opening before substantive analysis",
             "guided route agreement before proceeding",
             "agreement leads to a prerequisite bridge before reading",
-        ):
-            with self.subTest(relationship=relationship):
-                self.assertTrue(
-                    has_positive_relationship(routed, relationship),
-                    f"Missing explicit positive contract: {relationship}",
-                )
+        ))
         self.assert_concepts(routed, {
             "learner goal": r"goal",
             "starting level": r"beginner|starting level|prior knowledge|starting knowledge",
@@ -483,14 +505,12 @@ class SkillContract(unittest.TestCase):
         )
         scenarios = self.read("tests/scenarios.md")
         self.assertIn("## Scenario 8:", scenarios)
-        self.assert_concepts(self.artifact_workflow(), {
+        workflow = self.artifact_workflow()
+        self.assert_relationships(workflow, ("artifact is canonical state",))
+        self.assert_concepts(workflow, {
             "each checkpoint question is answerable from its exact assignment": (
                 r"\beach\b[^.]{0,70}\bcheckpoint\b[^.]{0,180}\bquestion\b"
                 r"[^.]{0,90}\banswerable\b[^.]{0,110}\b(?:assigned|selected|exact)\b"
-            ),
-            "artifact is canonical state": (
-                r"\b(?:artifact|workbook)\b[^.]{0,65}"
-                r"\b(?:canonical (?:session |reading )?state|source of truth)\b"
             ),
             "read the saved artifact before updates": (
                 r"\b(?:read|inspect|reopen|extract)\b[^.]{0,110}\b(?:artifact|workbook)\b"
@@ -839,13 +859,31 @@ class ContractRelationshipChecks(unittest.TestCase):
                     text = f"2. **{heading}:** {body}"
                     self.assertEqual(has_explanation_layer_instruction(text, layer), expected)
 
-    def test_learning_default_requires_the_learning_condition(self):
+    def test_artifact_relationships_require_the_right_conditions(self):
         self.check_cases("learning request defaults to artifact-guided learning", (
             ("positive", "When a learner asks to learn a paper, artifact-guided learning is the default mode.", True),
             ("alternate", "When a user asks to learn a paper, default to artifact-first guided reading.", True),
             ("unconditional", "Artifact-guided learning is the default mode for every request.", False),
             ("negated", "When a learner asks to learn, artifact-guided learning is not the default mode.", False),
             ("interactive default", "When a learner asks to learn, interactive guided learning is the default mode.", False),
+        ))
+        self.check_cases("actual Stage 1 and Stage 2 in the first response without route agreement", (
+            ("positive", "In the first response, create Stage 1 and Stage 2 without route agreement.", True),
+            ("alternate", "Deliver Stage 1 and Stage 2 in the initial response without waiting for the learner's route agreement.", True),
+            ("reversed", "In the first response, create Stage 1 and Stage 2 without bypassing route agreement.", False),
+            ("missing action", "In the first response, mention Stage 1 and Stage 2 without route agreement.", False),
+        ))
+        self.check_cases("artifact is canonical state", (
+            ("positive", "The saved workbook is the canonical state.", True),
+            ("alternate", "Use the current artifact as the source of truth.", True),
+            ("negated", "The saved workbook is not the canonical state.", False),
+            ("wrong subject", "The saved workbook preserves chat, which is the canonical state.", False),
+        ))
+        self.check_cases("use host tools when Norman is unavailable", (
+            ("positive", "If Norman is unavailable, use host PDF tools.", True),
+            ("alternate", "Continue with ordinary browser tools when Norman is absent.", True),
+            ("reversed", "When Norman is available, use host PDF tools; otherwise stop.", False),
+            ("missing action", "If Norman is unavailable, request installation before using host PDF tools.", False),
         ))
 
     def test_direct_route_requires_answering_without_a_pause(self):
