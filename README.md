@@ -22,8 +22,9 @@
 
 An Agent Skill that helps you read a research paper and explain its problem,
 method, evidence, and scope in your own words. Ask for help reading a paper and
-the first response creates a workbook with a prerequisite lesson and reading
-checkpoints. Return to the same workbook as you read.
+the first response creates a Word learning guide plus a one-page mind map. The
+guide teaches the complete prerequisite bridge, gives exact reading checkpoints,
+and places a full evidence review after a clear spoiler break.
 
 ## Why learner-first?
 
@@ -33,7 +34,7 @@ intellectual work.
 
 | Summary-first interaction | Learner-first interaction |
 | --- | --- |
-| AI gives the complete interpretation | AI saves the reading route and teaches the prerequisites for the first checkpoint |
+| AI gives the complete interpretation | AI prepares a complete prerequisite bridge and a precise original-paper route |
 | The paper becomes optional | The learner reads a short, located passage or visual |
 | Confidence substitutes for evidence | **Paper**, **Background**, **Analyst**, and **Unknown** stay separate |
 | Criticism arrives before understanding | Reviewer-style criticism waits for a comprehension gate |
@@ -44,13 +45,14 @@ intellectual work.
 You do not need to remember mode names. Say how you want to read, and the skill
 will choose the route.
 
-### Read a paper with a workbook
+### Read a paper with a Word guide
 
 > Use $learner-first-paper-reading to help me read this paper.
 
-Attach the paper or share a link. By default, this one request gives you a saved
-Stage 1 lesson and Stage 2 checkpoints in the first response, with one checkpoint
-to start. The workbook has a Stage 3 placeholder for later.
+Attach the paper or share a link. By default, this one request gives you a Word
+learning guide and a one-page mind map. The guide contains the complete Stage 1
+prerequisites, Stage 2 reading route, and Stage 3 evidence review. The review is
+placed after a stop page so you can finish the original reading before seeing it.
 
 ### Work through the paper live in chat
 
@@ -71,30 +73,24 @@ to start. The workbook has a Stage 3 placeholder for later.
 ## How it works
 
 <p align="center">
-  <img src="assets/workflow.svg" alt="After source inspection, the saved workbook starts with a prerequisite lesson and original-paper checkpoints. A final evidence review is added when you finish reading or request a full review." width="100%">
+  <img src="assets/workflow.svg" alt="After source inspection, the skill creates a Word guide and one-page mind map with complete prerequisites, exact reading checkpoints, and a spoiler-separated evidence review." width="100%">
 </p>
 
-1. **Stage 1 — Learn the prerequisites.** The skill checks the source and records
-   what it inspected. It teaches the concepts you need for the first checkpoint
-   with a worked example, a connection to the paper, and a self-check.
+1. **Stage 1 — Learn the prerequisites.** The skill checks the source and teaches
+   every load-bearing concept required by the selected full-paper route, each
+   with a worked example, a paper connection, a boundary, and a self-check.
 2. **Stage 2 — Read the original.** Each checkpoint gives an exact source
    location, what to read and why, one question you can answer from that material,
    and space for your notes. Detours return you to the same checkpoint.
-3. **Stage 3 — Review the evidence.** The placeholder opens only when you say
-   “I've finished reading the paper” or ask “Add the full evidence review to my
-   workbook.” The skill fills it in the same workbook, preserving your notes
-   and linking claims to the original evidence and its limits.
+3. **Stage 3 — Review the evidence.** A complete review follows a clear spoiler
+   break in the same Word file. It links claims to the original evidence and its
+   limits. Ask for a spoiler-free guide if you want this section omitted.
 
-Chat is the control channel for questions and requests. The saved workbook is
-the canonical record of your notes and progress. When you return, the skill
-reads it to pick up at your current checkpoint.
-
-With Notemaker available, the preferred format is editable HTML with a launcher
-that saves changes back to the workbook. If the renderer is unavailable or
-fails, the skill saves a Markdown workbook with the same fields. If the host
-cannot write files, it gives you the workbook in chat and states that it was
-unsaved. Keep your latest copy to resume from it. PDF is for archiving after
-Stage 3. Ask explicitly if you need DOCX.
+Chat is the control channel for questions and requests. The saved Word guide is
+the canonical learner-facing record. The one-page mind map provides navigation,
+not a substitute for the detailed teaching. The default artifact route does not
+create an HTML workbook. If the host cannot write Word or PDF files, it returns
+the structured guide in chat and clearly states that it was not persisted.
 
 ### Four voices
 
@@ -107,14 +103,14 @@ Stage 3. Ask explicitly if you need DOCX.
 
 ## Modes
 
-- **Workbook-guided learning** — the default when someone asks to learn a paper.
+- **Word-guided learning** — the default when someone asks to learn a paper.
 - **Interactive guidance** — opt in to chat-by-chat reading with a route-agreement pause.
 - **Quick orientation** — source identity, prerequisite map, selective route, and
   first reading question.
 - **Focused explanation** — explain one passage, formula, figure, or concept now,
   without forcing a guided session.
 - **Deep evidence review** — claim, comparison, uncertainty, and limitation review,
-  added at Stage 3 or delivered immediately when requested as a direct report.
+  included after the spoiler break or delivered immediately as a direct report.
 - **Implementation/reproduction** — paper-to-code mapping and six distinct
   evidence states, from conceptual understanding to full reported coverage.
 
@@ -166,8 +162,8 @@ equation, or figure.
 
 The [curated examples](examples/README.md) show four routes:
 
-- a FreTS workbook with a worked MLP lesson, an exact reading checkpoint, and
-  the review placeholder;
+- a FreTS guide with complete prerequisites, exact reading checkpoints, and a
+  completed evidence review;
 - an interactive DLinear opening that pauses for route agreement;
 - a direct, worked explanation of `y = Wx + b`; and
 - an evidence ledger that classifies a reported forward pass as state 3 only.
@@ -182,11 +178,11 @@ evidence can support.
   attribution, and the skill package.
 - **15 standalone project checks** cover bilingual parity, public links, examples,
   governance files, accessible SVGs, CI, and badges.
-- **15 behavior scenarios** specify workbook, interactive reading, direct
+- **15 behavior scenarios** specify artifact, interactive reading, direct
   explanation, evidence, and reproduction behavior. Historical fresh-context
   samples cover eight cases (1–7 and 11) under earlier instructions. One
-  [FreTS workbook evaluation](tests/evaluation-results.md#2026-12-03-frets-workbook-evaluation)
-  records the fresh opening, saved edits, review, and Markdown fallback.
+  historical FreTS evaluation records remain evidence about earlier versions,
+  not validation of the current Word-and-map contract.
 
 These checks do not establish universal agent behavior, automatic discovery
 across clients, or improved learning outcomes. No completed controlled learning
@@ -197,6 +193,7 @@ study is claimed. See the [scenario rubric](tests/scenarios.md),
 Run the deterministic suites from the repository root:
 
 ```bash
+python3 tests/validate_word_mindmap_contract.py
 python3 tests/validate_contract.py
 python3 tests/validate_standalone.py
 ```

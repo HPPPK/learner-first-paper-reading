@@ -6,38 +6,25 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-Changes prepared for v0.2.0. Release pending.
-
-### Fixed
-
-- Route same-format Notemaker HTML updates through its revision-checked bound
-  save instead of replacing the active file. A stale update now leaves the
-  learner's newer save intact and must be rebuilt from that revision.
-- Keep the canonical pointer and earlier format lineage unchanged when a
-  same-format candidate cannot be committed safely. Preserve that candidate as
-  an unresolved conflict until its edits are reconciled.
+Changes prepared for the next release. Release pending.
 
 ### Changed
 
-- Create a persistent workbook at the first request to learn a paper. Stage 1
-  teaches the immediate prerequisites with worked examples. Stage 2 assigns
-  exact original-paper checkpoints. Chat-by-chat guidance remains available
-  by explicit request and starts with route agreement.
-- Use the saved workbook to resume, record detours at the same checkpoint, and
-  preserve learner edits. Add the Stage 3 evidence review after the learner
-  explicitly finishes the paper or asks for the full review.
-- Prefer editable Notemaker HTML when available, save Markdown when rendering
-  is unavailable, and disclose if a workbook can only be delivered in chat.
-  Reserve PDF for the final archive and create DOCX on request.
+- Make a polished Word guide plus a one-page mind map the default deliverable
+  for a request to learn a paper. HTML is no longer part of this workflow.
+- Teach the complete prerequisite bridge needed for the selected paper before
+  the learner begins the original checkpoints, with worked examples and direct
+  background links where they materially help.
+- Put the complete source-grounded evidence review after a clear spoiler break
+  in the same Word guide. Keep learner checkpoints answerable from their exact
+  assigned material and preserve space for the learner's own interpretation.
 
 ### Added
 
-- A FreTS workbook example, a revised workflow diagram, and behavioral
-  specifications for workbook creation, detours, and the review trigger.
+- A Word-and-mind-map workflow, learner-facing Word template, FreTS example,
+  artifact contract checks, and visual-verification requirements.
 - A historical evaluation record for the FreTS prerequisite bridge under the
-  earlier chat-first instructions. One [FreTS workbook evaluation](tests/evaluation-results.md#2026-12-03-frets-workbook-evaluation)
-  records a checkpoint detour, edit preservation through review, and Markdown
-  fallback with divergent-copy detection in an isolated copy.
+  earlier chat-first instructions.
 
 ## [0.1.3] - 2026-11-28
 

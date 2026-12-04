@@ -167,17 +167,10 @@ class StandaloneProjectContracts(unittest.TestCase):
         self.assertIn("Worked example", workbook)
         self.assertIn("Self-check", workbook)
 
-        template = (ROOT / "assets" / "reading-note-template.md").read_text(encoding="utf-8")
-        stage_three_heading = r"(?m)^##[ \t]+Stage[ \t]+3\b[^\n]*$"
-        template_sections = re.split(stage_three_heading, template)
-        workbook_sections = re.split(stage_three_heading, workbook)
-        self.assertEqual(2, len(template_sections))
-        self.assertEqual(2, len(workbook_sections))
-        self.assertEqual(
-            template_sections[1].split(),
-            workbook_sections[1].split(),
-            "The example's Stage 3 must contain only the template placeholder",
-        )
+        self.assertIn("## Stop before the review", workbook)
+        self.assertIn("## Stage 3 • Complete evidence review", workbook)
+        self.assertIn("Table 2 does not literally support", workbook)
+        self.assertIn("No independent training run", workbook)
 
         guided = (ROOT / "examples" / "dlinear-guided-reading.md").read_text(encoding="utf-8")
         self.assertIn("https://arxiv.org/abs/2205.13504", guided)
@@ -236,6 +229,7 @@ class StandaloneProjectContracts(unittest.TestCase):
         self.assertIn("uses: actions/checkout@v7", workflow)
         self.assertIn("uses: actions/setup-python@v7", workflow)
         self.assertIn("python tests/validate_contract.py", workflow)
+        self.assertIn("python tests/validate_word_mindmap_contract.py", workflow)
         self.assertIn("python tests/validate_standalone.py", workflow)
         self.assertNotRegex(workflow, r"(?i)(secret|token|curl |wget |pip install)")
 

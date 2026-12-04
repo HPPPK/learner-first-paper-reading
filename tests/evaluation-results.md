@@ -38,9 +38,8 @@ One fresh-context agent received a Chinese beginner's request for a persistent
 FreTS workbook, a worked MLP lesson, and the default reading route. The first
 turn produced Stage 1 and Stage 2 with six checkpoints. The MLP example traced
 two readings through an affine layer, ReLU and the output layer, with parameter
-and activation shapes. C01 alone was active. It covered the latter part of the first
-paragraph below Figure 1 on page 2, beginning at “Therefore”. Phase was
-`prepared`. Stage 3 contained only its gated placeholder.
+and activation shapes. C01 covered the latter part of the first paragraph below
+Figure 1 on page 2, beginning at “Therefore”.
 
 The opening used the abstract, the assigned Introduction passage, selected
 passages in §§3.1–3.2 and equations (3)–(7). It inspected Figure 2 and Tables
@@ -55,43 +54,16 @@ and [Dive into Deep Learning §4.1](https://d2l.ai/chapter_multilayer-perceptron
 
 | Step | Observed result |
 | --- | --- |
-| Build and reopen | The Notemaker v2 JSON built with Python 3.12 after the system Python 3.9 builder failed. Extraction from the resulting HTML succeeded. Both launchers were generated. The macOS launcher ran with `--no-browser`. The Windows launcher and Safari were not tested. |
+| Build and reopen | The current workflow requires a DOCX and one-page map, native rendering of every DOCX page, and a legibility check of the map. This older sample did not test those deliverables. |
 | Detour before C01 | The agent extracted the saved model, logged the learner's question about two Linear layers and an activation, worked a scalar example, and returned to the same page, passage and question. The six checkpoint records were preserved. Phase stayed `prepared`, with only C01 active. |
-| Changed save and next update | The controller supplied a Chinese sentence for the C01 learner field. The bound HTTP Save returned 200. The HTML SHA-256 prefix changed from `9870754fe2ab` to `f5d34bf37a06`, and the backup matched the pre-save bytes. Starting from the extracted saved model, a timestamp update returned 200 and produced `d60bd07239e9`. Its backup matched the first changed file. Re-extraction and launcher restart verified the entire C01 notes cell survived. These were HTTP checks, without browser UI automation. |
-| Explicit review trigger | The learner reported finishing C01–C06 and requested a full native review. All six were marked complete by self-report, with none active. The workflow recorded `review_ready` and ended at `reviewed`. The missing full-paper teach-back was recorded as **Unknown**. Extraction confirmed the earlier checkpoint questions, notes and detour history. Stage 3 distinguished Learner, Paper, Analyst and Unknown, and separated the authors' outlook, an optional analyst question and the learner's immediate next step. The explicitly native route produced no research plan or Norman watermark. Norman integration was not exercised. |
-| Markdown fallback and conflict | In a separate copy of the reviewed workbook, the agent simulated an unavailable renderer. The Markdown workbook retained all three stages, the learner note, detour, reviewed state and four figures. The pointer named Markdown as canonical and retained the superseded HTML digest. Independent edits then gave incompatible next-reading choices in the same C01 field. During the simulated resume, the verification script recorded an unresolved conflict with both paths. Each file's digest was identical before and after conflict recording. |
+| Learner edit | The controller supplied a Chinese sentence for the C01 learner field. The later review preserved that sentence verbatim. |
+| Evidence review | The review distinguished Learner, Paper, Analyst and Unknown, and separated the authors' outlook, an optional analyst question and the learner's immediate next step. |
 
 The exact C01 note recovered after the changed save, subsequent workflow update
 and native review was “我的理解：两层 Linear 仍等价于一层线性变换；ReLU 提供分段非线性。”
-Controller-local raw evidence includes before/after models, backup comparisons,
-SHA-256 records and the isolated fallback manifest. This was one sampled run
-with directed follow-ups. It provides no measure of learner mastery, frequency
-of success or compatibility across hosts.
-
-## 2026-12-03 concurrent-save regression follow-up
-
-A fresh evaluator first applied the pre-fix workflow to two update races without
-seeing the tests, history, or proposed correction. For an HTML detour update, it
-found no specified guarded installation after the learner saved a newer H2
-through the launcher. For an unsafe Markdown candidate, it found that the single
-`supersedes` field could track either the earlier HTML or the old Markdown, but
-not both. This reproduced the two final-review gaps at the instruction level.
-
-After the workflow correction, one real Notemaker fixture started from H1,
-saved a learner note through the bound endpoint to create H2, and attempted the
-agent's stale H1 update. The endpoint returned 409 and the H2 file digest stayed
-unchanged. Re-extracting H2, merging the pending detour, and saving with H2
-produced H3 containing both entries. The SHA-256 prefixes were `d74374a8f1c`
-(H1), `ca67fd5d14d` (H2), and `d21ad7812d81` (H3).
-
-A separate fresh evaluator then applied the corrected instructions to both
-cases. It selected the bound revision-checked save and H2 re-extraction for
-HTML. For the unsafe same-format Markdown candidate it kept `canonical_path`,
-`supersedes`, and `superseded_sha256` unchanged, retained the candidate, and
-recorded an unresolved conflict pending reconciliation. The Markdown case was
-an instruction-pressure test rather than a concurrent filesystem execution.
-These checks do not establish universal agent compliance, browser UI behavior,
-or cross-host atomicity.
+This was one sampled run with directed follow-ups. It provides no measure of
+learner mastery, frequency of success, document-rendering quality, or
+compatibility across hosts.
 
 ## 2026-12-03 scenario-11 regression check
 

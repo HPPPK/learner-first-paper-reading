@@ -28,5 +28,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Validate skill contracts
         run: python tests/validate_contract.py
+      - name: Validate Word and mind-map contract
+        run: python tests/validate_word_mindmap_contract.py
       - name: Validate standalone packaging
         run: python tests/validate_standalone.py

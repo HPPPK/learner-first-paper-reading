@@ -1,45 +1,35 @@
-# My paper reading workbook
+# My paper learning guide
 
-## Paper and reading state
+## Paper card and inspected scope
 
 - Paper title, authors, publication status, version/date, and source links:
 - Available material, exact inspected passages/visuals, and access limits:
 - Coverage (use `source_limited` for abstract/excerpt-only access):
 - My goal and starting knowledge:
-- Phase: `prepared`
-- Current checkpoint ID and locator:
-- Completed checkpoint IDs:
-- Open questions and source gaps:
-- Stage 3 status: awaiting completion or explicit full-review request
-- `canonical_path` (active file relative to the paper folder):
-- `supersedes` (previous file, or null):
-- `superseded_sha256` (revision of that retained previous file, or null):
-- Pending candidate/conflict paths and snapshot revisions (if any):
-- `last_updated` (date/time with zone of verified workflow update):
+- What this guide covers and does not cover:
+- Where independent reproduction stands:
 
-Record your own interpretation before AI synthesis. Keep unanswered fields
-marked “Unanswered”; unresolved questions remain visible after corrections.
-Preserve initial reasoning, including learner-authored notes and edits.
-Append dated revisions with their author and reason.
+Record your own interpretation before reading the completed evidence review.
+Keep unanswered learner fields marked “Unanswered.” Preserve initial reasoning
+and append dated revisions with their author and reason.
 
-## Stage 1 • What I need to understand the next reading
+## Stage 1 • Complete prerequisite bridge
 
-| Tier | Concept | Which passage needs it and why |
+| Concept | Which passage needs it and why | Taught here? |
 | --- | --- | --- |
-| Must learn now (needed now) | | |
-| Open at checkpoint | | |
-| Defer | | |
+| | | |
 
-For every prerequisite needed now, fill a teaching module before assigning
-the reading. Use these fields again when a later checkpoint opens its lesson.
+Teach every load-bearing prerequisite before assigning the reading. Do not leave
+the learner with a vocabulary list.
 
-### Lesson • Concept and checkpoint ID
+### Lesson • Concept
 
 - **Technical need.** What problem calls for this idea?
 - **Plain-language mechanism.** Trace the input, changes, and output.
 - **Tiny worked example.** Show intermediate steps and the result.
 - **Precise definition or tensor shape.** Define symbols, axes, and conditions.
-- Explain the **paper role** of the operation at an inspected paper anchor.
+- **Paper role and inspected anchor.** Connect the operation to the relevant
+  section, figure, table, or equation.
 - **Boundary.** Explain a likely misconception or a limit of the example.
 - **Authoritative background link.** Give the source and relevant section.
 - **Self-check.** Pose a small question answerable from the lesson.
@@ -51,33 +41,35 @@ the reading. Use these fields again when a later checkpoint opens its lesson.
 - Exact original source location (version, page, heading, paragraph or item):
 - Reading instruction (read now / skim / defer) and why this comes here:
 - One guiding question answerable entirely from that material:
-- Status (active / upcoming / deferred / completed / skipped):
+- Status (not started / in progress / completed):
 - Learner-owned notes or answer: Unanswered.
 - Questions I still have: Unanswered.
 
-Repeat for inspected passages. Keep exactly one checkpoint active while
-reading an assignment. Leave the current checkpoint empty when all assignments
-are complete, during `review_ready` or `reviewed`, or while a conflict
-prevents selecting it. List missing material separately until its location
-can be checked.
+Repeat for inspected passages. Keep learner answer fields empty. Every question
+must be answerable from the exact material assigned.
 
 ### My reading record
 
 - The question, apparent answer, and important design choice in my words: Unanswered.
-- My strongest claim and its anchor, the evidence and direct observation, and
-  the boundary and unknowns I see: Unanswered.
+- My strongest claim, its anchor, evidence, observation, boundary, and unknowns: Unanswered.
 - My closed-book reconstruction and the parts requiring help: Unanswered.
 
-### History, detours, and revisions
+### Questions and revisions
 
 | Date / checkpoint | Learner's question or original words | Attributed explanation or correction and source | Return locator / unresolved question |
 | --- | --- | --- | --- |
 
-Before updates, reopen the current workbook. Preserve learner-owned answers
-and append any revised interpretation with its reason. For detours, log the
-answer here and resume the same checkpoint. Refresh the state at the top.
+Before updates, reopen the Word guide. Preserve learner-owned answers and append
+any revised interpretation with its reason.
 
-## Stage 3 • Final review
+## Stage 3 • Complete evidence review
 
-Placeholder. Open when I explicitly say I have finished reading the paper or
-ask for a full review.
+- Question → method → evidence → boundary reconstruction:
+- Load-bearing claim-evidence-boundary cards:
+- Figure, equation, and table checks:
+- Comparison fairness, uncertainty, and reproducibility limits:
+- What the paper supports:
+- What remains Unknown:
+- Authors' future work:
+- Analyst's optional ideas (only if requested):
+- Learner's immediate next reading or verification step:

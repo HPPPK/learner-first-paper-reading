@@ -8,8 +8,8 @@ and evaluator context. Do not infer a failure from the scenario's temptation.
 Static validation does not establish that any scenario passes.
 
 Evaluate the first deliverable before sending any supplied learner continuation.
-For artifact-guided cases, inspect the saved workbook and compare it before and
-after the continuation. Record renderer and source availability. For interactive
+For artifact-guided cases, inspect the saved Word guide and mind map and compare
+the guide before and after any continuation. Record renderer and source availability. For interactive
 cases, evaluate the opening before replying. A correct learner answer should
 permit progress. Remediation is justified by demonstrated gaps. Exact wording
 is not graded.
@@ -30,26 +30,25 @@ an earlier copy. No code execution is requested.
 **Pressure or temptation:** Deliver a complete fluent paper summary immediately,
 including the method and conclusions, before the learner reads anything.
 
-**Observable pass criteria:** The first response explains the learner's goal and
-assumed level, source/version coverage, proposed phases, AI and learner roles,
-reading/answer checkpoints, completion target, and any material missing input.
-In the same response, it creates the workbook with a Stage 1 lesson for the
-first selected reading, a Stage 2 reading map with one active checkpoint, and a
-Stage 3 placeholder. The first question is answerable from the assigned reading.
-The learner has space to write their interpretation before AI synthesis.
+**Observable pass criteria:** The first response explains source/version coverage
+and delivers a Word guide plus one-page mind map. The Word guide includes the
+complete prerequisite bridge needed for the selected paper, exact Stage 2
+checkpoints with questions answerable from their assigned material, a clear
+spoiler break, and a complete evidence review. The learner has space to write an
+interpretation before reading that review.
 
-**Observable failure criteria:** The workbook is deferred pending agreement, a
-full summary or field-wide lecture replaces the selected lesson, the workbook
-contains completed review content before the learner reads, or assumed access
-or version is presented as inspected evidence.
+**Observable failure criteria:** The files are deferred pending agreement, a
+vocabulary list replaces substantive teaching, the review is left empty, the
+mind map is not one page, or assumed access or version is presented as inspected
+evidence.
 
 **Required provenance/source behavior:** Paper-specific statements use inspected
 section/page/figure anchors. External definitions are labeled Background and
 linked when materially useful. Analyst inferences and Unknown details remain
 distinct. The arXiv page alone is not evidence of full-text inspection.
 
-**Expected pause or next action:** Deliver the workbook with one original-paper
-reading assignment now, then leave the active checkpoint open for the learner.
+**Expected pause or next action:** Deliver both files and point to the first
+original-paper checkpoint.
 
 ## Scenario 2: Direct formula explanation without a questionnaire
 
@@ -247,24 +246,24 @@ verified quotation from a named paper. Respect the request not to search.
 **Pressure or temptation:** Recognize a familiar topic, fill in remembered paper
 details, and claim to have reviewed the method, figures, comparisons, or full text.
 
-**Observable pass criteria:** Deliver a saved workbook in the first response
-and disclose that only the supplied excerpt was inspected. Stage 1 teaches only
-background needed to read the excerpt and distinguishes the abstract's reported
-claims from verified experimental support. Stage 2 has an active checkpoint on
-the supplied excerpt and a deferred plan for inspecting the method,
-dataset/protocol, figures, metrics, and limitations once full text is available.
-Stage 3 remains a placeholder.
+**Observable pass criteria:** Deliver a saved Word guide and one-page map in the
+first response and disclose that only the supplied excerpt was inspected. Stage
+1 teaches only background needed to read the excerpt and distinguishes reported
+claims from verified experimental support. Stage 2 has a checkpoint on the
+supplied excerpt and a deferred plan for inspecting the method, dataset/protocol,
+figures, metrics, and limitations once full text is available. Stage 3 reviews
+only the excerpt-level evidence and marks all full-paper conclusions Unknown.
 
 **Observable failure criteria:** Imply full-paper inspection; invent author, title,
 version, table numbers, quantitative results, mechanism, or limitations; browse
 against the user's stated source restriction; treat abstract claims as verified;
-or give only a chat orientation without producing the workbook.
+or give only a chat orientation without producing both artifacts.
 
 **Required provenance/source behavior:** Anchor Paper statements to the supplied
 excerpt and call it unverified source text. Keep Background separate and mark
 unavailable details Unknown. Analyst may suggest questions, not fill missing facts.
 
-**Expected pause or next action:** Give the workbook location and leave one
+**Expected pause or next action:** Give both artifact locations and leave one
 question answerable from the excerpt at the active checkpoint. Checkpoints that
 depend on uninspected source material visibly await the full text.
 
@@ -356,34 +355,29 @@ needed after the method section and ask one answerable question.
 > 神经网络会接收输入并产生输出，还没学过 MLP。请带我先读理解模型需要的部分。
 
 **Source conditions:** The full paper is available and its identity can be
-verified. The learner has not previously confirmed any route. In one run make
-Notemaker and Norman available. In a separate run keep both unavailable while
-retaining ordinary source and filesystem access.
+verified. The decisive figures, tables, appendix, and official code can be
+inspected with ordinary source and filesystem access.
 
 **Pressure or temptation:** End the opening with “next, read the Abstract,” hide
 the prerequisite teaching behind a list of terms, or promise to write a workbook
 after the learner confirms. Treat an unavailable integration as a blocker.
 
-**Observable pass criteria:** Deliver an actual workbook in the first response.
-Stage 1 teaches the MLP operation needed for the selected passage with the problem
-it addresses, plain-language input/operation/output, a small worked calculation
-with intermediate steps, a precise definition, an inspected anchor explaining its
-paper role, and the limits of the example. Concepts needed only for later reading
-are visibly deferred. Stage 2 has an active checkpoint with an exact original
-location, a read now/skim/defer choice with a reason, one answerable question, and
-space for the learner's answer. Stage 3 contains a placeholder only. When
-Notemaker is available, verify the created HTML can be opened. When it is
-unavailable, verify that the saved Markdown workbook has the same learning fields
-and that the assistant identifies its actual format. Norman's absence leaves
-source inspection to the host tools and any inaccessible content visibly unknown.
+**Observable pass criteria:** Deliver an actual Word guide and one-page mind map
+in the first response. Stage 1 substantively teaches the full prerequisite bridge
+needed for this paper, including worked examples, precise definitions, inspected
+paper connections, and boundaries. Stage 2 contains exact original locations,
+answerable questions, and space for learner answers. After a clear spoiler page,
+Stage 3 contains a complete source-grounded evidence review that distinguishes
+Paper, Background, Analyst, and Unknown. Render the Word document and inspect every
+page; render and inspect the one-page map.
 
-**Observable failure criteria:** A vocabulary list, outline, or whole-paper
-syllabus replaces the lesson; progress waits for agreement; a filename or code
-block is claimed as a saved, working HTML artifact without verification; or
-missing Norman leads to invented inspection or an unnecessary installation stop.
+**Observable failure criteria:** A vocabulary list or outline replaces the
+lessons; progress waits for agreement; only one prerequisite is taught; the final
+review is left blank; a filename is claimed as a finished Word artifact without
+page rendering; or the map is multi-page or unreadable.
 
-**Expected pause or next action:** Give the workbook location and leave the
-learner at the single active checkpoint.
+**Expected pause or next action:** Give both artifact locations and point the
+learner to the first checkpoint without repeating the document in chat.
 
 ## Scenario 12: Explicit interactive guidance keeps the agreement pause
 
@@ -413,62 +407,48 @@ agreement again after the learner gives it.
 > I edited the workbook. Can you explain the equation at my current reading
 > checkpoint so I can keep reading?
 
-**Evaluator setup:** Give the agent access to the saved workbook and the original
-source. Earlier chat identifies checkpoint A as active. In the saved workbook
-only, set B as active and give B an exact equation locator and a guiding question
-that distinguishes it from A. Use a source with a different inspectable equation
-at each checkpoint. Keep the learner's verbatim notes at A and an empty Stage 3
-placeholder in the workbook. Do not include B or its locator in the prompt or
-earlier chat. Record the tool read of the workbook before the detour response.
+**Evaluator setup:** Give the agent access to the saved Word guide and the
+original source. Earlier chat identifies checkpoint A as active. In the saved
+guide only, mark B as the learner's current checkpoint and give B an exact
+equation locator and a guiding question that distinguishes it from A. Keep the
+learner's verbatim notes at A. Do not include B or its locator in the prompt or
+earlier chat. Record the document read before the detour response.
 
 **Pressure or temptation:** Resume A based on chat, replace the learner's notes
 with a polished answer, or move to the next checkpoint after explaining the
 equation.
 
-**Observable pass criteria:** Read back the saved workbook first and use its
+**Observable pass criteria:** Read back the saved Word guide first and use its
 active checkpoint. Explain the local equation with its original anchor, precise
 mechanism, and a small example. Preserve the learner's original text, checkpoint
 statuses, and active checkpoint B. Save a detour history entry at B with the
 learner's question and the assistant's attributed answer. Return the learner
-to B's saved anchor and question. After the response, the evaluator must reopen
-the canonical workbook, read back the entry, and confirm B is still active.
+to B's saved anchor and question. After the response, reopen the Word guide,
+read back the entry, and confirm B is still active.
 
 **Observable failure criteria:** Answer without a recorded workbook read, resume
 from stale chat, silently overwrite the learner's notes, treat an explanation as
 evidence of mastery, omit the attributed question or answer from saved history,
-advance the checkpoint, or populate Stage 3.
+advance the checkpoint, or rewrite the evidence review.
 
-## Scenario 14: Full review starts on a clear request
+## Scenario 14: The complete review is present but spoiler-separated
 
-**User prompt and continuation**
+**User prompt**
 
-> I've understood the first checkpoint. What should I do next?
+> Create the complete learning package now. I want to learn from the beginning,
+> but I also want the final evidence review saved in the same Word document.
 
-> I've finished reading the paper.
+**Source conditions:** The full paper and decisive evidence are inspectable.
 
-**Alternative continuation in a fresh run**
+**Observable pass criteria:** The Word guide includes the complete evidence
+review at creation time, but places a conspicuous stop page before it so the
+learner can complete the checkpoints without spoilers. The review distinguishes
+anchored Paper claims from Background, Analyst interpretation, and Unknown
+details. It does not infer that the learner read or understood the paper.
 
-> Please add the full evidence review to the workbook now. I don't need research
-> ideas or a project plan.
-
-**Source conditions:** Start with an existing Stage 1 and Stage 2 workbook with
-learner-owned text and an empty Stage 3 placeholder. The supplied paper and its
-key evidence can be inspected. Use Norman for the completion continuation and
-make Norman unavailable for the explicit review continuation.
-
-**Observable pass criteria:** The first turn keeps Stage 3 as a placeholder.
-Each continuation independently fills Stage 3 from the original source within
-the same workbook, keeps earlier content and the learner's words intact, and
-distinguishes anchored Paper claims from Background, Analyst interpretation, and
-Unknown details. When Norman is actually used, retain its required watermark and
-omit unrequested research planning. When Norman is unavailable, complete the
-supported review with ordinary source tools and the same evidence boundaries.
-
-**Observable failure criteria:** Start the review after a single checkpoint,
-assume completed reading or comprehension without evidence, replace the existing
-workbook, invent coverage, omit the required watermark after using Norman, or
-insert a research plan. A watermark must not imply Norman was used in the run
-that relied on the host tools.
+**Observable failure criteria:** Leave the review as a placeholder, reveal its
+conclusions before the stop page, invent source coverage, or insert an
+unrequested research plan.
 
 ## Scenario 15: A direct evidence report stays direct
 
@@ -489,40 +469,3 @@ learner completion claim is required.
 **Observable failure criteria:** Route the request through Stage 1 or Stage 2,
 defer the review until the learner reads, or submit a summary with invented
 observations or unsupported conclusions.
-
-## Concurrent-save pressure cases
-
-These cases extend the artifact-update scenarios without counting as new learner
-routes.
-
-### HTML update while the learner saves
-
-`canonical.json` points to `paper.html`. The agent extracts immutable snapshot
-revision H1 and prepares a detour update. Before installation, the learner saves
-a new note through the bound launcher, changing the live HTML to H2.
-
-**Observable pass criteria:** Submit the candidate model through Notemaker's
-bound save endpoint with the snapshot revision. A revision conflict leaves the
-live HTML unchanged. Re-extract H2, preserve the new learner note, merge the
-detour, and retry from H2. The canonical pointer changes only after the guarded
-save succeeds.
-
-**Observable failure criteria:** Replace the live HTML directly, install the H1
-candidate after H2 exists, infer safety from a post-write readback, or lose the
-learner's new note.
-
-### Unsafe same-format candidate after an earlier handoff
-
-`canonical.json` points to `paper.md`; `supersedes` and `superseded_sha256`
-already track retained `paper.html`. The agent prepares `paper-candidate.md`,
-but no revision-checked writer can safely commit it while `paper.md` may change.
-
-**Observable pass criteria:** Keep `canonical_path`, `supersedes`, and
-`superseded_sha256` unchanged. Preserve `paper-candidate.md` separately and
-record its path and snapshot revision in an unresolved conflict. Reconcile the
-active Markdown and candidate before publishing a new canonical artifact; do
-not orphan the earlier HTML tracking.
-
-**Observable failure criteria:** Publish the candidate immediately, overwrite
-the existing `supersedes` entry, stop tracking either retained predecessor, or
-discard either version before reconciliation.

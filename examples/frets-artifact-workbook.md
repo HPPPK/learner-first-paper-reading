@@ -1,4 +1,4 @@
-# FreTS reading workbook
+# FreTS Word guide example
 
 ## Evidence status and paper card
 
@@ -6,33 +6,22 @@
   Forecasting*, by Kun Yi, Qi Zhang, Wei Fan, Shoujin Wang, Pengyang Wang,
   Hui He, Defu Lian, Ning An, Longbing Cao, and Zhendong Niu.
   [NeurIPS 2023 proceedings](https://papers.neurips.cc/paper_files/paper/2023/hash/f1d16af76939f476b5f040fd1398c0a3-Abstract-Conference.html).
-- **Available and inspected** — The full conference PDF is available. This
-  example uses the abstract, the opening of §3.1, and §3.2 from Definition 1
-  through Eq. (7). [Conference PDF](https://papers.neurips.cc/paper_files/paper/2023/file/f1d16af76939f476b5f040fd1398c0a3-Paper-Conference.pdf).
-- **Unknown** — The example leaves the benchmark tables, protocol, and code
-  unaudited. It makes no performance or reproduction claim.
-- **Analyst** — This is a curated Markdown demonstration. The learner is
-  assumed to know what input and output mean and to be new to MLPs. Their
-  immediate goal is to trace one FreMLP layer before reading the full model.
+- **Available and inspected** — The full conference PDF, decisive result and
+  ablation tables, appendix, and official repository snapshot were inspected.
+  [Conference PDF](https://papers.neurips.cc/paper_files/paper/2023/file/f1d16af76939f476b5f040fd1398c0a3-Paper-Conference.pdf).
+- **Unknown** — No independent training run or benchmark reproduction was
+  performed. Reported metrics remain paper-reported results.
+- **Analyst** — This is a compact text demonstration of the content that should
+  become a polished Word guide. The actual artifact should also include a
+  separate one-page mind map.
 
-| Reading state | Value |
-| --- | --- |
-| Phase | `prepared` |
-| Current checkpoint | `fremlp-01` · §3.2, Definition 1 and Eq. (6) |
-| Completed checkpoints | None |
-| Open question | How do the model's learners use this layer along different axes? |
-| Stage 3 | Awaiting paper completion or an explicit full-review request |
-| `canonical_path` | `frets-artifact-workbook.md` |
-| `supersedes` | `null` |
-| `last_updated` | `2026-12-03T19:58:08+08:00` |
+## Stage 1 • Complete prerequisite bridge
 
-## Stage 1 • What I need for the first checkpoint
-
-| Tier | Concept | When it matters |
-| --- | --- | --- |
-| Must learn now | A real-valued MLP | Recognize the weighted sum, bias, and activation in Eq. (6). |
-| Open at a later checkpoint | Complex multiplication | Work through how the real and imaginary terms are formed in Eq. (7). |
-| Defer | Fourier transform and inverse, energy compaction | Open these for domain conversion and for the paper's theoretical claims. |
+Before the learner opens the paper, teach all prerequisites that are necessary
+to understand the selected paper: forecasting window shapes, MLPs, DFT/rFFT,
+complex multiplication, tensor axes, Parseval versus energy compaction,
+convolution, and MAE/RMSE. Each lesson needs a mechanism, a small worked
+example, its paper connection, and a boundary.
 
 ### Background • A two-layer multilayer perceptron (MLP)
 
@@ -78,7 +67,7 @@ ReLU. [Goodfellow, Bengio, and Courville, *Deep Learning*, chapter 6](https://ww
 **Self-check.** With the same weights and biases, what is the output when
 the inputs are `(4, 1)`?
 
-## Stage 2 • Read the original
+## Stage 2 • Read the original with exact checkpoints
 
 ### `fremlp-01` • Trace one layer
 
@@ -94,7 +83,22 @@ the inputs are `(4, 1)`?
 - **Learner-owned answer or notes** — Unanswered.
 - **Questions I still have** — Unanswered.
 
-## Stage 3 • Final review
+## Stop before the review
 
-Placeholder. Open when I explicitly say I have finished reading the paper or
-ask for a full review.
+Complete the reading checkpoints and write your own interpretation first. The
+next section contains the full evidence review and may spoil the exercise.
+
+## Stage 3 • Complete evidence review
+
+- **Paper** — FreTS reports competitive aggregate forecasting results and uses
+  channel and temporal ablations to support the value of both learners.
+- **Analyst** — Table 2 does not literally support the sentence that FreTS beats
+  every baseline in every setting. Counterexamples include Traffic at horizons
+  48 and 96 and Electricity at 336; the exact metric and comparison condition
+  must be stated.
+- **Analyst** — Theorem 1 is an energy-preservation statement. It does not by
+  itself establish energy compaction, denoising, or universal superiority.
+- **Paper** — Appendix results show that the temporal learner can be more
+  important at long horizons.
+- **Unknown** — Without an independent run, the implementation-to-result chain
+  and reported benchmark values have not been reproduced.

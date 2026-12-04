@@ -5,7 +5,7 @@ requests. For evidence from sampled sessions, see the evaluation record below.
 
 | Example | Route | What to inspect |
 | --- | --- | --- |
-| [FreTS reading workbook](frets-artifact-workbook.md) | Default workbook-guided learning | Worked MLP lesson, original-paper checkpoint, learner notes, and a gated review placeholder |
+| [FreTS Word guide example](frets-artifact-workbook.md) | Default document-guided learning | Complete prerequisite bridge, original-paper checkpoints, learner notes, and a spoiler-separated evidence review |
 | [Guided DLinear reading](dlinear-guided-reading.md) | Live guidance in chat by request | Route agreement, prerequisite bridge, and original-paper assignment |
 | [Focused equation explanation](focused-equation.md) | Direct explanation | Mechanism, dimensions, worked example, boundary |
 | [Reproduction evidence](reproduction-evidence.md) | Implementation/reproduction | Reported state-3 evidence and the six-state boundary |

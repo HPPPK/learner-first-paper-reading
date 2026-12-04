@@ -47,50 +47,6 @@ PRODUCTION_FILES = (
 # of the relevant words. They are conservative static coverage checks; scenarios
 # remain the authority on whether an agent follows the instructions in practice.
 RELATIONSHIPS = {
-    "persist writable Markdown fallback": (
-        r"\bif notemaker is unavailable or rendering fails, save the markdown workbook\b",
-    ),
-    "structured no-write return": (
-        r"\bif writing is unavailable, return the completed structured workbook in chat\b",
-    ),
-    "watermark requires actual Norman use": (
-        r"\bwhen norman is actually used[^,]{0,50}, retain its exact required bilingual watermark\b",
-    ),
-    "native review omits watermark": (
-        r"\bfor a host-native review, omit the norman watermark\b",
-    ),
-    "conversion uses the hashed snapshot": (
-        r"\bhash the immutable snapshot and (?:extract|convert) (?:only )?from those same bytes\b",
-    ),
-    "handoff rechecks the converted revision": (
-        r"\bimmediately before publishing the pointer, compare the live source digest"
-        r" with the digest of the converted snapshot\b",
-    ),
-    "changed source stops stale publication": (
-        r"\bif the digests differ, keep the existing pointer and (?:retry|restart) from a fresh snapshot\b",
-    ),
-    "Markdown replacement checks the edited revision": (
-        r"\bfor markdown updates, compare the live file with the snapshot digest immediately"
-        r" before atomic replacement\b",
-    ),
-    "Notemaker HTML update uses the bound snapshot revision": (
-        r"\bfor notemaker html updates, submit the candidate model through the bound save endpoint"
-        r" with the snapshot revision\b",
-    ),
-    "HTML revision conflict preserves the live file": (
-        r"\bif the bound save reports a revision conflict, leave the live html unchanged\b",
-    ),
-    "HTML conflict rebuilds from the live revision before retry": (
-        r"\bre-extract the live html, preserve the learner's newer edits, merge the pending"
-        r" update, and retry with the new revision\b",
-    ),
-    "unsafe same-format candidate preserves current lineage": (
-        r"\bfor an unsafe same-format candidate, preserve canonicalpath, supersedes,"
-        r" and supersededsha256 as the current lineage\b",
-    ),
-    "unsafe same-format candidate is an unresolved conflict": (
-        r"\brecord the candidate path and snapshot revision in (?:an|the) unresolved conflict\b",
-    ),
     "prerequisites limited to next reading": (
         r"\bteach only\b.{0,60}?\bprerequisites\b.{0,60}?\bneeded\b"
         r".{0,60}?\bnext (?:selected )?(?:reading|passage|section)\b",
@@ -127,9 +83,9 @@ RELATIONSHIPS = {
         rf"{CREATE_FIRST_STAGES}[^.;]{{0,100}}{FIRST_RESPONSE}[^.;]{{0,100}}{WITHOUT_AGREEMENT}",
     ),
     "artifact is canonical state": (
-        r"\b(?:artifact|workbook)\b (?:is|remains) (?:the )?"
+        r"\b(?:artifact|workbook|word guide)\b (?:is|remains) (?:the )?(?:learner-facing )?"
         r"(?:canonical (?:session |reading )?state|source of truth)\b",
-        r"\b(?:use|treat) (?:the )?(?:saved |current )?(?:artifact|workbook) as (?:the )?"
+        r"\b(?:use|treat) (?:the )?(?:saved |current )?(?:artifact|workbook|word guide) as (?:the )?"
         r"(?:canonical (?:session |reading )?state|source of truth)\b",
     ),
     "use host tools when Norman is unavailable": (
@@ -332,8 +288,8 @@ def task4_contract_errors(text, contract):
         },
         "note": {
             "learner ownership": r"\bpreserve\b.{0,120}\b(?:initial|learner(?:-owned|'s|-authored))\b.{0,50}\b(?:reasoning|notes|edits|answers)\b",
-            "learner before AI": r"record your own interpretation before.{0,70}ai synthesis",
-            "unanswered remains": r"keep unanswered fields.{0,80}unanswered.{0,100}unresolved questions.{0,100}remain",
+            "learner before AI": r"record your own interpretation before.{0,90}(?:evidence review|ai synthesis)",
+            "unanswered remains": r"keep unanswered (?:learner )?fields.{0,80}(?:marked )?[“\"]?unanswered",
             "claims anchored": r"claim.{0,80}anchor.{0,100}evidence.{0,100}observation.{0,100}boundary.{0,100}unknown",
             "questions": r"questions i still have",
         },
@@ -461,31 +417,24 @@ class SkillContract(unittest.TestCase):
             ),
         })
         workflow = self.artifact_workflow()
-        self.assert_relationships(workflow, (
-            "actual Stage 1 and Stage 2 in the first response without route agreement",
-            "use host tools when Norman is unavailable",
-            "persist writable Markdown fallback",
-            "structured no-write return",
-            "watermark requires actual Norman use",
-            "native review omits watermark",
-            "conversion uses the hashed snapshot",
-            "handoff rechecks the converted revision",
-            "changed source stops stale publication",
-            "Markdown replacement checks the edited revision",
-            "Notemaker HTML update uses the bound snapshot revision",
-            "HTML revision conflict preserves the live file",
-            "HTML conflict rebuilds from the live revision before retry",
-            "unsafe same-format candidate preserves current lineage",
-            "unsafe same-format candidate is an unresolved conflict",
-        ))
         self.assert_concepts(workflow, {
-            "HTML output when Notemaker is available": (
-                r"\b(?:if|when)\b[^.]{0,80}\bnotemaker\b[^.]{0,50}\bavailable\b"
-                r"[^.]{0,100}\b(?:create|render|prefer|use)\b[^.]{0,70}\bhtml\b"
+            "Word guide is created in the first response": (
+                r"in the first response[^.]{0,100}create both deliverables"
             ),
-            "PDF is a final export": r"\bpdf\b[^.]{0,80}\bfinal export\b|\bfinal export\b[^.]{0,80}\bpdf\b",
-            "DOCX requires an explicit request": (
-                r"\bdocx\b[^.]{0,60}\b(?:opt[- ]in|(?:when|if)\b[^.]{0,60}\brequest\w*)\b"
+            "Word guide is the main learning document": (
+                r"word file is the main learning document"
+            ),
+            "mind map is exactly one page": (
+                r"mind[- ]map pdf has exactly one page"
+            ),
+            "complete prerequisite bridge comes before reading": (
+                r"teach a complete prerequisite bridge before the learner starts"
+            ),
+            "complete evidence review is included": (
+                r"default word guide includes a complete evidence review rather than an empty placeholder"
+            ),
+            "all Word pages are rendered and inspected": (
+                r"render the final docx and inspect every page"
             ),
         })
 
@@ -556,20 +505,12 @@ class SkillContract(unittest.TestCase):
         workflow = self.artifact_workflow()
         self.assert_relationships(workflow, ("artifact is canonical state",))
         self.assert_concepts(workflow, {
-            "resume follows the canonical record across formats": (
-                r"on resume, (?:open|read|follow) canonicalpath from the manifest"
-            ),
-            "divergent copies are preserved until merged": (
-                r"preserve both (?:files|copies)[^.]{0,120}record a conflict in the manifest"
-                r"[^.]{0,120}until merged"
-            ),
             "each checkpoint question is answerable from its exact assignment": (
                 r"\beach\b[^.]{0,70}\bcheckpoint\b[^.]{0,180}\bquestion\b"
                 r"[^.]{0,90}\banswerable\b[^.]{0,110}\b(?:assigned|selected|exact)\b"
             ),
             "read the saved artifact before updates": (
-                r"\b(?:read|inspect|reopen|extract)\b[^.]{0,110}\b(?:artifact|workbook)\b"
-                r"[^.]{0,100}\bbefore\b[^.]{0,60}\b(?:updat|edit|resum)\w*"
+                r"\bread it before\b[^.]{0,100}\b(?:resum|answer|edit)\w*"
             ),
             "preserve learner-owned notes during updates": (
                 r"\b(?:preserve|retain|keep)\b[^.]{0,90}\blearner(?:-owned|'s|-authored)\b"
@@ -599,23 +540,18 @@ class SkillContract(unittest.TestCase):
         scenarios = self.read("tests/scenarios.md")
         self.assertIn("## Scenario 10:", scenarios)
         self.assert_concepts(self.artifact_workflow(), {
-            "either review signal supplies the reconstruction without teach-back": (
-                r"on either (?:qualifying )?(?:signal|trigger)[^.]{0,160}"
-                r"supply the (?:source-grounded )?reconstruction[^.]{0,120}even without"
-                r"[^.]{0,40}teach-back"
+            "the review supplies reconstruction without teach-back": (
+                r"supply the source-grounded reconstruction even without a recorded teach-back"
             ),
             "unrecorded understanding stays unknown during review": (
                 r"mark (?:missing|unrecorded) teach-back[^.]{0,60}unknown"
             ),
-            "Stage 3 stays a placeholder until explicit completion or review": (
-                r"\bstage 3\b[^.]{0,80}\bplaceholder\b[^.]{0,90}\buntil\b[^.]{0,70}"
-                r"\b(?:learner|user)\b[^.]{0,45}\bexplicitly\b[^.]{0,90}"
-                r"\b(?:finish\w*|complete\w*)\b[^.]{0,45}\breading\b[^.]{0,60}\bor\b"
-                r"[^.]{0,60}\b(?:request\w*|asks? for)\b[^.]{0,45}\bfull review\b"
+            "Stage 3 is complete and spoiler-separated": (
+                r"default word guide includes a complete evidence review rather than an empty placeholder"
+                r"[\s\S]{0,260}after a page break headed"
             ),
-            "Norman review suppresses research planning unless requested": (
-                r"\bnorman\b[^.]{0,100}\b(?:omit|suppress|disable|do not (?:include|generate))\b"
-                r"[^.]{0,70}\bresearch plan\w*\b[^.]{0,80}\bunless\b[^.]{0,70}\brequest\w*\b"
+            "research planning remains opt-in": (
+                r"do not generate a research plan unless the learner requests one"
             ),
         })
 
@@ -923,50 +859,6 @@ class ContractRelationshipChecks(unittest.TestCase):
                     self.assertEqual(has_explanation_layer_instruction(text, layer), expected)
 
     def test_artifact_relationships_require_the_right_conditions(self):
-        mutations = (
-            ("persist writable Markdown fallback",
-             "If Notemaker is unavailable or rendering fails, save the Markdown workbook.",
-             "save", "do not save"),
-            ("watermark requires actual Norman use",
-             "When Norman is actually used, retain its exact required bilingual watermark.",
-             "retain", "never retain"),
-            ("native review omits watermark", "For a host-native review, omit the Norman watermark.",
-             "omit", "include"),
-            ("conversion uses the hashed snapshot",
-             "Hash the immutable snapshot and extract from those same bytes.",
-             "those same bytes", "the moving source path"),
-            ("handoff rechecks the converted revision",
-             "Immediately before publishing the pointer, compare the live source digest with the digest of the converted snapshot.",
-             "before", "after"),
-            ("changed source stops stale publication",
-             "If the digests differ, keep the existing pointer and retry from a fresh snapshot.",
-             "keep the existing pointer", "publish the candidate"),
-            ("Markdown replacement checks the edited revision",
-             "For Markdown updates, compare the live file with the snapshot digest immediately before atomic replacement.",
-             "before", "after"),
-            ("Notemaker HTML update uses the bound snapshot revision",
-             "For Notemaker HTML updates, submit the candidate model through the bound save endpoint with the snapshot revision.",
-             "submit", "replace"),
-            ("HTML revision conflict preserves the live file",
-             "If the bound save reports a revision conflict, leave the live HTML unchanged.",
-             "leave the live HTML unchanged", "overwrite the live HTML"),
-            ("HTML conflict rebuilds from the live revision before retry",
-             "Re-extract the live HTML, preserve the learner's newer edits, merge the pending update, and retry with the new revision.",
-             "Re-extract the live HTML, preserve the learner's newer edits, merge the pending update, and retry with the new revision",
-             "Retry the original H1 candidate with the new H2 revision"),
-            ("unsafe same-format candidate preserves current lineage",
-             "For an unsafe same-format candidate, preserve canonical_path, supersedes, and superseded_sha256 as the current lineage.",
-             "preserve canonical_path, supersedes, and superseded_sha256 as the current lineage",
-             "replace canonical_path and supersedes"),
-            ("unsafe same-format candidate is an unresolved conflict",
-             "Record the candidate path and snapshot revision in an unresolved conflict.",
-             "Record", "Discard"),
-        )
-        for relationship, valid, old, new in mutations:
-            self.check_cases(relationship, (
-                ("positive", valid, True),
-                ("reversed obligation", valid.replace(old, new), False),
-            ))
         self.check_cases("learning request defaults to artifact-guided learning", (
             ("positive", "When a learner asks to learn a paper, artifact-guided learning is the default mode.", True),
             ("alternate", "When a user asks to learn a paper, default to artifact-first guided reading.", True),
@@ -986,32 +878,6 @@ class ContractRelationshipChecks(unittest.TestCase):
             ("negated", "The saved workbook is not the canonical state.", False),
             ("wrong subject", "The saved workbook preserves chat, which is the canonical state.", False),
         ))
-        self.check_cases("use host tools when Norman is unavailable", (
-            ("positive", "If Norman is unavailable, use host PDF tools.", True),
-            ("alternate", "Continue with ordinary browser tools when Norman is absent.", True),
-            ("reversed", "When Norman is available, use host PDF tools; otherwise stop.", False),
-            ("missing action", "If Norman is unavailable, request installation before using host PDF tools.", False),
-        ))
-        pressure_cases = (ROOT / "tests/scenarios.md").read_text(encoding="utf-8")
-        self.assertIn("## Concurrent-save pressure cases", pressure_cases)
-        pressure_section = pressure_cases.split("## Concurrent-save pressure cases", 1)[1]
-        html_case, markdown_case = pressure_section.split(
-            "### Unsafe same-format candidate after an earlier handoff", 1
-        )
-        html_pass = html_case.split("**Observable pass criteria:**", 1)[1].split(
-            "**Observable failure criteria:**", 1
-        )[0]
-        markdown_pass = markdown_case.split("**Observable pass criteria:**", 1)[1].split(
-            "**Observable failure criteria:**", 1
-        )[0]
-        self.assertRegex(
-            html_pass,
-            r"(?s)bound save.*snapshot revision.*revision conflict.*live HTML.*unchanged",
-        )
-        self.assertRegex(
-            markdown_pass,
-            r"(?s)canonical_path.*supersedes.*superseded_sha256.*unchanged.*unresolved conflict",
-        )
 
     def test_direct_route_requires_answering_without_a_pause(self):
         common_cases = (
@@ -1130,7 +996,7 @@ class Task4ContentContracts(unittest.TestCase):
                     r"(?:anchor|section|figure|equation)"
                 ),
                 "boundary": r"\b(?:boundary|limits|assumptions)\b",
-                "prerequisites needed now versus deferred": r"(?:needed now|read now|need now|must know)[\s\S]{0,500}defer",
+                "complete load-bearing prerequisite bridge": r"teach every load-bearing prerequisite before assigning the reading",
             },
             "2": {
                 "checkpoint": r"\bcheckpoint\b",
@@ -1141,7 +1007,7 @@ class Task4ContentContracts(unittest.TestCase):
                 "status": r"\b(?:status|state)\b",
             },
             "3": {
-                "initial placeholder": r"\bplaceholder\b",
+                "complete evidence review": r"question\s*→\s*method\s*→\s*evidence\s*→\s*boundary",
             },
         }
         for stage, fields in required_fields.items():

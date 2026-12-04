@@ -13,17 +13,20 @@ current passage, with precise assumptions and concrete examples.
 ## Choose the requested route
 
 When a learner asks to learn a paper, artifact-guided learning is the default.
-Create the workbook with the prerequisite lesson and reading checkpoints in
-the first response. Briefly identify the source, inspected coverage, assumptions
-about the learner, and where to start. On a return visit, resume the workbook.
+Create a Word learning guide and a one-page mind map in the first response.
+The guide contains the complete prerequisite bridge for the selected full-paper
+route, exact reading checkpoints, and a source-grounded evidence review. Put the
+review after a clear stop page so the learner can read independently before
+seeing it. Briefly identify the source, inspected coverage, assumptions about
+the learner, and where to start. On a return visit, resume from the Word guide.
 Follow an explicit request for live chat guidance or a direct answer.
 
 | Mode | Observable request and route |
 | --- | --- |
-| Artifact-guided learning | Learning, beginner help, or stepwise reading uses the [workbook workflow](references/artifact-guided-workflow.md). |
+| Artifact-guided learning | Learning, beginner help, or stepwise reading uses the [Word-and-map workflow](references/artifact-guided-workflow.md). |
 | Interactive guided learning | When the learner explicitly chooses chat-by-chat guidance, use the [interactive workflow](references/guided-reading-workflow.md) and its agreement step. |
 | Quick orientation | A first look or reading map: identify the source, bridge the first prerequisites, select a short reading route, and offer one first question. |
-| Deep evidence review | During guided reading, check comprehension before critique. For a direct report or either workbook Stage 3 trigger, supply the source-grounded reconstruction yourself and assess its evidence. |
+| Deep evidence review | During live guided reading, check comprehension before critique. In the default Word artifact or a direct report, supply the source-grounded reconstruction yourself and assess its evidence. |
 | Implementation/reproduction | Code alignment or experiments: use the reproduction reference and report the verified level. |
 | Focused explanation | One term, passage, equation, figure, or table: use the explanation reference and the visual/equation reference where relevant. |
 
@@ -42,7 +45,7 @@ unless the user requests research planning, extension, or project transfer.
 
 | Need | Reference |
 | --- | --- |
-| Workbook creation, checkpoint updates, final review | [Artifact-guided workflow](references/artifact-guided-workflow.md) |
+| Word guide, one-page map, checkpoint updates, final review | [Artifact-guided workflow](references/artifact-guided-workflow.md) |
 | Live chat guidance by explicit request | [Interactive guided workflow](references/guided-reading-workflow.md) |
 | Prerequisite or passage teaching | [Explanation standard](references/explanation-standard.md) |
 | Claim support, provenance, criticism | [Evidence and review](references/evidence-and-review.md) |
